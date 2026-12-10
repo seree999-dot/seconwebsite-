@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบจำลอง OSI และ TCP/IP — เครือข่ายคอมพิวเตอร์</title>
+  <meta name="description" content="ทำความเข้าใจแบบจำลอง OSI 7 Layers และ TCP/IP 4 Layers เปรียบเทียบหน้าที่ PDU โปรโตคอล และกระบวนการ Encapsulation">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="หน้าหลักเครือข่ายคอมพิวเตอร์">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="18" cy="10" r="3" fill="#38bdf8"/>
+          <circle cx="10" cy="25" r="3" fill="#38bdf8"/>
+          <circle cx="26" cy="25" r="3" fill="#38bdf8"/>
+          <line x1="18" y1="13" x2="10" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="18" y1="13" x2="26" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="13" y1="25" x2="23" y2="25" stroke="#cbd5e1" stroke-width="1.8"/>
+        </svg>
+        <span>NetLearn TH</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+          <li><a href="osi-tcpip.html" class="nav-link active">แบบจำลอง OSI &amp; TCP/IP</a></li>
+          <li><a href="devices-protocols.html" class="nav-link">อุปกรณ์ &amp; โปรโตคอล</a></li>
+          <li><a href="security.html" class="nav-link">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>แบบจำลอง OSI และ TCP/IP</h1>
+        <p>
+          การแบ่งการทำงานของเครือข่ายออกเป็นชั้น (Layers) ช่วยให้ผู้ผลิตฮาร์ดแวร์และซอฟต์แวร์พัฒนาเทคโนโลยี
+          ที่สื่อสารร่วมกันได้ตามมาตรฐานสากลและแยกตรวจสอบปัญหาได้ง่าย
+        </p>
+      </div>
+    </section>
+
+    <!-- Visual Comparison -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">สถาปัตยกรรมเครือข่าย</span>
+          <h2>เปรียบเทียบ OSI Model (7 ชั้น) กับ TCP/IP Model (4 ชั้น)</h2>
+          <p>
+            แบบจำลอง OSI ใช้อธิบายแนวคิดอย่างละเอียด 7 ชั้น ส่วน TCP/IP เป็นสถาปัตยกรรมที่ใช้งานจริงบนอินเทอร์เน็ตโดยรวมบางชั้นเข้าด้วยกัน
+          </p>
+        </div>
+
+        <div class="osi-grid">
+          <div class="model-panel">
+            <h3>
+              <span>OSI Model</span>
+              <span class="badge">7 Layers</span>
+            </h3>
+            <div class="layer-stack">
+              <div class="layer-item l7">
+                <div>
+                  <span class="layer-title">7. Application Layer (ชั้นประยุกต์)</span>
+                  <span class="layer-sub">โต้ตอบกับผู้ใช้และแอปพลิเคชัน (HTTP, DNS, SMTP)</span>
+                </div>
+                <span class="pdu-tag">Data</span>
+              </div>
+              <div class="layer-item l6">
+                <div>
+                  <span class="layer-title">6. Presentation Layer (ชั้นนำเสนอข้อมูล)</span>
+                  <span class="layer-sub">แปลงรูปแบบข้อมูล เข้ารหัส และบีบอัด (TLS/SSL, JPEG)</span>
+                </div>
+                <span class="pdu-tag">Data</span>
+              </div>
+              <div class="layer-item l5">
+                <div>
+                  <span class="layer-title">5. Session Layer (ชั้นจัดการเซสชัน)</span>
+                  <span class="layer-sub">เปิด-ปิด และรักษาสถานะการเชื่อมต่อระหว่างคู่สนทนา</span>
+                </div>
+                <span class="pdu-tag">Data</span>
+              </div>
+              <div class="layer-item l4">
+                <div>
+                  <span class="layer-title">4. Transport Layer (ชั้นขนส่ง)</span>
+                  <span class="layer-sub">ส่งข้อมูลแบบ End-to-End ด้วยพอร์ต (TCP, UDP)</span>
+                </div>
+                <span class="pdu-tag">Segment</span>
+              </div>
+              <div class="layer-item l3">
+                <div>
+                  <span class="layer-title">3. Network Layer (ชั้นเครือข่าย)</span>
+                  <span class="layer-sub">กำหนด IP Address และหาเส้นทางข้ามเครือข่าย (IP, Router)</span>
+                </div>
+                <span class="pdu-tag">Packet</span>
+              </div>
+              <div class="layer-item l2">
+                <div>
+                  <span class="layer-title">2. Data Link Layer (ชั้นเชื่อมโยงข้อมูล)</span>
+                  <span class="layer-sub">ส่งเฟรมภายในวง LAN ด้วย MAC Address (Ethernet, Switch)</span>
+                </div>
+                <span class="pdu-tag">Frame</span>
+              </div>
+              <div class="layer-item l1">
+                <div>
+                  <span class="layer-title">1. Physical Layer (ชั้นกายภาพ)</span>
+                  <span class="layer-sub">ส่งสัญญาณไฟฟ้า แสง หรือคลื่นวิทยุผ่านสื่อกลาง (สาย UTP, Fiber)</span>
+                </div>
+                <span class="pdu-tag">Bits (0/1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="model-panel">
+            <h3>
+              <span>TCP/IP Suite</span>
+              <span class="badge">4 Layers (ใช้งานจริง)</span>
+            </h3>
+            <div class="tcp-stack">
+              <div class="tcp-block tcp-app">
+                <span class="layer-title">4. Application Layer</span>
+                <span class="layer-sub">รวม OSI ชั้นที่ 5, 6, 7 เข้าด้วยกัน — จัดการแอปพลิเคชัน การเข้ารหัส และการสื่อสารของโปรแกรม (HTTP, HTTPS, DNS, SSH)</span>
+              </div>
+              <div class="tcp-block tcp-trans">
+                <span class="layer-title">3. Transport Layer</span>
+                <span class="layer-sub">ตรงกับ OSI ชั้นที่ 4 — ควบคุมความน่าเชื่อถือและพอร์ต (TCP, UDP)</span>
+              </div>
+              <div class="tcp-block tcp-net">
+                <span class="layer-title">2. Internet Layer</span>
+                <span class="layer-sub">ตรงกับ OSI ชั้นที่ 3 — กำหนด IP และ Routing ข้ามเครือข่าย (IPv4, IPv6, ICMP)</span>
+              </div>
+              <div class="tcp-block tcp-link">
+                <span class="layer-title">1. Network Access (Link) Layer</span>
+                <span class="layer-sub">รวม OSI ชั้นที่ 1 และ 2 — จัดการเฟรม MAC Address และสัญญาณทางกายภาพ (Ethernet, Wi-Fi)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>เคล็ดลับการจำ PDU (Protocol Data Unit)</strong>
+          <p>
+            ข้อมูลในแต่ละชั้นจะมีชื่อเรียกหน่วยข้อมูลต่างกัน จากบนลงล่าง:
+            <code>Data</code> (ชั้น 5–7) &rarr; <code>Segment</code> (ชั้น 4) &rarr; <code>Packet</code> (ชั้น 3) &rarr; <code>Frame</code> (ชั้น 2) &rarr; <code>Bits</code> (ชั้น 1)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed OSI 7 Layers Table -->
+    <section id="osi-layers" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">รายละเอียดแต่ละชั้น</span>
+          <h2>หน้าที่ โปรโตคอล และอุปกรณ์ใน OSI 7 Layers</h2>
+          <p>สรุปหน้าที่สำคัญ ตัวอย่างโปรโตคอล และอุปกรณ์ที่ทำงานในแต่ละชั้นของแบบจำลอง OSI</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ชั้น (Layer)</th>
+                <th>PDU</th>
+                <th>หน้าที่หลัก</th>
+                <th>โปรโตคอล / มาตรฐาน</th>
+                <th>อุปกรณ์ / ตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>7. Application</strong></td>
+                <td><code>Data</code></td>
+                <td>ให้บริการเครือข่ายแก่ซอฟต์แวร์ของผู้ใช้โดยตรง</td>
+                <td>HTTP, HTTPS, FTP, DNS, SMTP</td>
+                <td>Web Browser, Email Client</td>
+              </tr>
+              <tr>
+                <td><strong>6. Presentation</strong></td>
+                <td><code>Data</code></td>
+                <td>เข้ารหัส ถอดรหัส แปลงรหัสอักขระ และบีบอัดข้อมูล</td>
+                <td>TLS/SSL, UTF-8, JPEG, PNG</td>
+                <td>โมดูลเข้ารหัสในระบบปฏิบัติการ</td>
+              </tr>
+              <tr>
+                <td><strong>5. Session</strong></td>
+                <td><code>Data</code></td>
+                <td>สร้าง บริหารจัดการ และสิ้นสุดเซสชันการเชื่อมต่อ</td>
+                <td>NetBIOS, RPC, PPTP</td>
+                <td>API / ระบบควบคุมเซสชัน</td>
+              </tr>
+              <tr>
+                <td><strong>4. Transport</strong></td>
+                <td><code>Segment</code></td>
+                <td>แบ่งข้อมูล ระบุหมายเลข Port และตรวจสอบความถูกต้อง</td>
+                <td>TCP, UDP</td>
+                <td>Firewall (ตรวจสอบ Port)</td>
+              </tr>
+              <tr>
+                <td><strong>3. Network</strong></td>
+                <td><code>Packet</code></td>
+                <td>ระบุ Logical Address (IP) และเลือกเส้นทาง (Routing)</td>
+                <td>IPv4, IPv6, ICMP, OSPF</td>
+                <td>Router, Layer 3 Switch</td>
+              </tr>
+              <tr>
+                <td><strong>2. Data Link</strong></td>
+                <td><code>Frame</code></td>
+                <td>อ้างอิง Physical Address (MAC) และตรวจจับความผิดพลาดระดับเฟรม</td>
+                <td>Ethernet (802.3), Wi-Fi (802.11)</td>
+                <td>Switch, Bridge, NIC</td>
+              </tr>
+              <tr>
+                <td><strong>1. Physical</strong></td>
+                <td><code>Bits</code></td>
+                <td>ส่งบิต 0 และ 1 เป็นสัญญาณไฟฟ้า แสง หรือคลื่นวิทยุ</td>
+                <td>RJ45, Fiber Optic, Radio Wave</td>
+                <td>สาย UTP, Hub, Repeater</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Encapsulation & Decapsulation -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">การไหลของข้อมูล</span>
+          <h2>กระบวนการ Encapsulation และ Decapsulation</h2>
+          <p>
+            เมื่อเครื่องต้นทางส่งข้อมูล ข้อมูลจะถูกห่อหุ้มด้วยส่วนหัว (Header) เพิ่มทีละชั้นจาก Layer 7 ลงมาถึง Layer 1
+            (<strong>Encapsulation</strong>) และเมื่อถึงปลายทาง ข้อมูลจะถูกแกะ Header ออกทีละชั้นจาก Layer 1 ขึ้นไปถึง Layer 7 (<strong>Decapsulation</strong>)
+          </p>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span class="flow-step-num">1</span>
+            <h3>Application (L7–5)</h3>
+            <p>ผู้ใช้ส่งคำขอเว็บ ข้อมูลถูกสร้างเป็นก้อนข้อมูลดิบ</p>
+            <div class="packet-bar">
+              <span class="pkt-data">Data</span>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <span class="flow-step-num">2</span>
+            <h3>Transport (L4)</h3>
+            <p>เติม TCP/UDP Header พร้อมหมายเลขพอร์ตต้นทาง–ปลายทาง</p>
+            <div class="packet-bar">
+              <span class="pkt-hdr">L4 Hdr</span>
+              <span class="pkt-data">Data</span>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <span class="flow-step-num">3</span>
+            <h3>Network (L3)</h3>
+            <p>เติม IP Header ระบุ IP ต้นทางและปลายทางเป็น Packet</p>
+            <div class="packet-bar">
+              <span class="pkt-hdr">IP</span>
+              <span class="pkt-hdr">L4</span>
+              <span class="pkt-data">Data</span>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <span class="flow-step-num">4</span>
+            <h3>Data Link (L2)</h3>
+            <p>เติม MAC Header และ Trailer (FCS) เพื่อสร้างเป็น Frame</p>
+            <div class="packet-bar">
+              <span class="pkt-hdr">MAC</span>
+              <span class="pkt-hdr">IP</span>
+              <span class="pkt-hdr">L4</span>
+              <span class="pkt-data">Data</span>
+              <span class="pkt-hdr">FCS</span>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <span class="flow-step-num">5</span>
+            <h3>Physical (L1)</h3>
+            <p>แปลง Frame เป็นสัญญาณบิต 0 และ 1 ส่งออกไปตามสายหรือคลื่น</p>
+            <div class="packet-bar">
+              <span class="pkt-data">10110010 01101...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
+          <p>
+            เว็บไซต์เพื่อการศึกษาด้านเครือข่ายคอมพิวเตอร์ พัฒนาด้วย HTML5, CSS3 และ JavaScript
+            เพื่อสรุปเนื้อหาสำคัญให้เข้าใจง่ายและเปิดใช้งานได้ทันทีผ่านเบราว์เซอร์
+          </p>
+        </div>
+        <div>
+          <h4>หมวดหมู่เนื้อหา</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
+            <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
+            <li><a href="security.html">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>หัวข้อถัดไป</h4>
+          <ul class="footer-links">
+            <li><a href="devices-protocols.html">ดูอุปกรณ์เครือข่าย</a></li>
+            <li><a href="devices-protocols.html#ports">ดูพอร์ตมาตรฐาน</a></li>
+            <li><a href="security.html#quiz">ลองทำแบบทดสอบ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>สื่อการเรียนรู้ Computer Network (ภาษาไทย)</span>
+        <span>สร้างด้วย Semantic HTML5 + External CSS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ความปลอดภัยเครือข่าย &amp; แบบทดสอบ — เครือข่ายคอมพิวเตอร์</title>
+  <meta name="description" content="เรียนรู้หลักการ CIA Triad ภัยคุกคามทางเครือข่าย วิธีป้องกัน และทำแบบทดสอบความเข้าใจพื้นฐาน Computer Network 5 ข้อ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="หน้าหลักเครือข่ายคอมพิวเตอร์">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="18" cy="10" r="3" fill="#38bdf8"/>
+          <circle cx="10" cy="25" r="3" fill="#38bdf8"/>
+          <circle cx="26" cy="25" r="3" fill="#38bdf8"/>
+          <line x1="18" y1="13" x2="10" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="18" y1="13" x2="26" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="13" y1="25" x2="23" y2="25" stroke="#cbd5e1" stroke-width="1.8"/>
+        </svg>
+        <span>NetLearn TH</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+          <li><a href="osi-tcpip.html" class="nav-link">แบบจำลอง OSI &amp; TCP/IP</a></li>
+          <li><a href="devices-protocols.html" class="nav-link">อุปกรณ์ &amp; โปรโตคอล</a></li>
+          <li><a href="security.html" class="nav-link active">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>ความปลอดภัยเครือข่าย &amp; แบบทดสอบความเข้าใจ</h1>
+        <p>
+          ปูพื้นฐานความมั่นคงปลอดภัยสารสนเทศด้วยหลัก CIA Triad รู้จักภัยคุกคามยอดฮิต วิธีป้องกัน
+          และทดสอบความเข้าใจด้วยแบบฝึกหัด 5 ข้อพร้อมคำอธิบายทันที
+        </p>
+      </div>
+    </section>
+
+    <!-- CIA Triad -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">หลักการพื้นฐานความมั่นคง</span>
+          <h2>เสาหลักความปลอดภัยเครือข่าย (CIA Triad)</h2>
+          <p>แนวคิดหลัก 3 ประการที่ใช้ออกแบบนโยบายและระบบป้องกันข้อมูลในองค์กร</p>
+        </div>
+
+        <div class="cia-layout">
+          <div class="cia-diagram-box">
+            <svg viewBox="0 0 260 230" fill="none" role="img" aria-label="แผนภาพสามเหลี่ยม CIA Triad">
+              <polygon points="130,24 234,194 26,194" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+              <circle cx="130" cy="134" r="28" fill="#0f172a"/>
+              <text x="130" y="131" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Security</text>
+              <text x="130" y="146" text-anchor="middle" fill="#38bdf8" font-size="10">CIA Triad</text>
+
+              <rect x="74" y="6" width="112" height="28" rx="14" fill="#0284c7"/>
+              <text x="130" y="24" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Confidentiality</text>
+
+              <rect x="6" y="192" width="104" height="28" rx="14" fill="#0d9488"/>
+              <text x="58" y="210" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Integrity</text>
+
+              <rect x="150" y="192" width="104" height="28" rx="14" fill="#1e3a8a"/>
+              <text x="202" y="210" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Availability</text>
+            </svg>
+          </div>
+
+          <div class="card-grid cols-3">
+            <article class="card">
+              <span class="badge">C — Confidentiality</span>
+              <h3>ความลับของข้อมูล</h3>
+              <p>ป้องกันไม่ให้ผู้ที่ไม่มีสิทธิ์เข้าถึงหรืออ่านข้อมูลได้ เช่น การเข้ารหัส (Encryption), HTTPS และระบบยืนยันตัวตน</p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-success">I — Integrity</span>
+              <h3>ความถูกต้องสมบูรณ์</h3>
+              <p>รับรองว่าข้อมูลไม่ถูกแก้ไขหรือปลอมแปลงระหว่างส่ง เช่น การใช้ Hash (SHA-256) และ Digital Signature</p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-dark">A — Availability</span>
+              <h3>ความพร้อมใช้งาน</h3>
+              <p>ระบบและเครือข่ายต้องพร้อมให้บริการผู้มีสิทธิ์ตลอดเวลา เช่น ระบบสำรองข้อมูล, Load Balancer และการป้องกัน DDoS</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Threats & Defenses -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">ภัยคุกคามและแนวทางป้องกัน</span>
+          <h2>การโจมตีที่พบบ่อยและเครื่องมือป้องกัน</h2>
+          <p>การเข้าใจรูปแบบการโจมตีช่วยให้เลือกใช้มาตรการป้องกันได้อย่างตรงจุด</p>
+        </div>
+
+        <div class="card-grid cols-2">
+          <article class="card">
+            <span class="badge badge-danger">ภัยคุกคาม (Common Threats)</span>
+            <h3>รูปแบบการโจมตีเครือข่ายที่พบบ่อย</h3>
+            <ul class="card-list">
+              <li><strong>Phishing:</strong> หลอกลวงผ่านอีเมลหรือเว็บไซต์ปลอมเพื่อขโมยรหัสผ่าน</li>
+              <li><strong>DDoS (Distributed Denial of Service):</strong> ส่งทราฟฟิกจำนวนมหาศาลให้ระบบล่ม</li>
+              <li><strong>Man-in-the-Middle (MitM):</strong> ดักฟังหรือแก้ไขข้อมูลระหว่างทางบนเครือข่ายสาธารณะ</li>
+              <li><strong>Ransomware &amp; Malware:</strong> มัลแวร์เข้ารหัสไฟล์เรียกค่าไถ่หรือแพร่กระจายใน LAN</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-success">การป้องกัน (Core Defenses)</span>
+            <h3>แนวทางป้องกันเครือข่ายเบื้องต้น</h3>
+            <ul class="card-list">
+              <li><strong>Firewall &amp; IDS/IPS:</strong> คัดกรองพอร์ตและตรวจจับพฤติกรรมน่าสงสัยแบบเรียลไทม์</li>
+              <li><strong>TLS / HTTPS &amp; VPN:</strong> เข้ารหัสการสื่อสาร ป้องกันการดักฟังข้อมูลผ่านอินเทอร์เน็ต</li>
+              <li><strong>Wi-Fi WPA3:</strong> ใช้มาตรฐานเข้ารหัสไร้สายรุ่นใหม่และรหัสผ่านที่รัดกุม</li>
+              <li><strong>MFA / 2FA &amp; Patching:</strong> ยืนยันตัวตนหลายชั้นและอัปเดตซอฟต์แวร์สม่ำเสมอ</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz" class="section">
+      <div class="container quiz-container">
+        <div class="section-header">
+          <span class="section-kicker">ทบทวนความรู้</span>
+          <h2>แบบทดสอบเครือข่ายคอมพิวเตอร์ (5 ข้อ)</h2>
+          <p>เลือกคำตอบที่ถูกต้องที่สุดในแต่ละข้อ แล้วกดปุ่ม "ตรวจคำตอบ" เพื่อดูคะแนนและคำอธิบาย</p>
+        </div>
+
+        <form id="network-quiz">
+          <article class="quiz-card">
+            <p class="quiz-question">1. เครือข่ายที่เชื่อมต่อคอมพิวเตอร์ภายในบ้าน ห้องเรียน หรืออาคารสำนักงานขนาดเล็ก เรียกว่าอะไร?</p>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="a">
+                <span>ก. WAN (Wide Area Network)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="b">
+                <span>ข. LAN (Local Area Network)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="c">
+                <span>ค. MAN (Metropolitan Area Network)</span>
+              </label>
+            </div>
+            <div id="feedback-q1" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-question">2. โทโพโลยีเครือข่ายรูปแบบใดที่เชื่อมต่อทุกเครื่องเข้ากับ Switch ศูนย์กลางและดูแลแก้ไขปัญหาได้ง่าย?</p>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="a">
+                <span>ก. Bus Topology</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="b">
+                <span>ข. Ring Topology</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="c">
+                <span>ค. Star Topology</span>
+              </label>
+            </div>
+            <div id="feedback-q2" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-question">3. อุปกรณ์ Router ที่ใช้ IP Address เพื่อหาเส้นทางส่ง Packet ข้ามเครือข่าย ทำงานอยู่ในชั้นใดของ OSI Model?</p>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="a">
+                <span>ก. Layer 2 (Data Link Layer)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="b">
+                <span>ข. Layer 3 (Network Layer)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="c">
+                <span>ค. Layer 4 (Transport Layer)</span>
+              </label>
+            </div>
+            <div id="feedback-q3" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-question">4. โปรโตคอล HTTPS ที่ใช้รับส่งข้อมูลเว็บไซต์แบบเข้ารหัส ใช้หมายเลขพอร์ตมาตรฐานใด?</p>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="a">
+                <span>ก. Port 22</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="b">
+                <span>ข. Port 80</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="c">
+                <span>ค. Port 443</span>
+              </label>
+            </div>
+            <div id="feedback-q4" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-question">5. ในหลักการ CIA Triad การเข้ารหัสข้อมูลเพื่อป้องกันผู้ไม่มีสิทธิ์เปิดอ่าน ตรงกับหลักการใด?</p>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="a">
+                <span>ก. Confidentiality (ความลับ)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="b">
+                <span>ข. Integrity (ความถูกต้องสมบูรณ์)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="c">
+                <span>ค. Availability (ความพร้อมใช้งาน)</span>
+              </label>
+            </div>
+            <div id="feedback-q5" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary">ตรวจคำตอบ</button>
+            <button type="button" id="quiz-reset" class="btn btn-secondary">ทำแบบทดสอบใหม่</button>
+          </div>
+        </form>
+
+        <div id="quiz-summary" class="quiz-summary" aria-live="polite">
+          <h3>ผลคะแนนของคุณ</h3>
+          <p></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
+          <p>
+            เว็บไซต์เพื่อการศึกษาด้านเครือข่ายคอมพิวเตอร์ พัฒนาด้วย HTML5, CSS3 และ JavaScript
+            เพื่อสรุปเนื้อหาสำคัญให้เข้าใจง่ายและเปิดใช้งานได้ทันทีผ่านเบราว์เซอร์
+          </p>
+        </div>
+        <div>
+          <h4>หมวดหมู่เนื้อหา</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
+            <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
+            <li><a href="security.html">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>กลับไปทบทวน</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">พื้นฐานและโทโพโลยี</a></li>
+            <li><a href="osi-tcpip.html">OSI 7 Layers</a></li>
+            <li><a href="devices-protocols.html">IP Address &amp; TCP/UDP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>สื่อการเรียนรู้ Computer Network (ภาษาไทย)</span>
+        <span>สร้างด้วย Semantic HTML5 + External CSS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

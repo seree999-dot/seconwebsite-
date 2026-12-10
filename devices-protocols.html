@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>อุปกรณ์เครือข่าย IP และโปรโตคอล — เครือข่ายคอมพิวเตอร์</title>
+  <meta name="description" content="สรุปหน้าที่อุปกรณ์เครือข่าย Switch Router Access Point การระบุที่อยู่ IPv4 IPv6 พอร์ตมาตรฐาน และความแตกต่างระหว่าง TCP กับ UDP">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="หน้าหลักเครือข่ายคอมพิวเตอร์">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="18" cy="10" r="3" fill="#38bdf8"/>
+          <circle cx="10" cy="25" r="3" fill="#38bdf8"/>
+          <circle cx="26" cy="25" r="3" fill="#38bdf8"/>
+          <line x1="18" y1="13" x2="10" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="18" y1="13" x2="26" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="13" y1="25" x2="23" y2="25" stroke="#cbd5e1" stroke-width="1.8"/>
+        </svg>
+        <span>NetLearn TH</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+          <li><a href="osi-tcpip.html" class="nav-link">แบบจำลอง OSI &amp; TCP/IP</a></li>
+          <li><a href="devices-protocols.html" class="nav-link active">อุปกรณ์ &amp; โปรโตคอล</a></li>
+          <li><a href="security.html" class="nav-link">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>อุปกรณ์เครือข่าย IP Address และโปรโตคอล</h1>
+        <p>
+          ทำความรู้จักฮาร์ดแวร์หลักที่ทำให้เครือข่ายทำงานได้ วิธีระบุตัวตนด้วย IPv4/IPv6
+          พอร์ตบริการยอดนิยม และความแตกต่างระหว่าง TCP กับ UDP
+        </p>
+      </div>
+    </section>
+
+    <!-- Network Devices -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">ฮาร์ดแวร์เครือข่าย</span>
+          <h2>อุปกรณ์เครือข่ายสำคัญ (Network Devices)</h2>
+          <p>อุปกรณ์แต่ละชนิดทำงานในชั้น OSI ต่างกันและมีบทบาทเฉพาะในการส่งต่อหรือคัดกรองข้อมูล</p>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="card">
+            <span class="badge">Layer 1 &amp; 2</span>
+            <h3>NIC (Network Interface Card)</h3>
+            <p>การ์ดเครือข่ายในเครื่องคอมพิวเตอร์หรือมือถือ มีหมายเลขประจำตัวถาวรเรียกว่า <code>MAC Address</code> สำหรับสื่อสารระดับเฟรม</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-dark">Layer 1</span>
+            <h3>Hub (ฮับ)</h3>
+            <p>อุปกรณ์รุ่นเก่าที่กระจายสัญญาณไปยังทุกพอร์ตพร้อมกัน (Broadcast) ทำให้เกิดการชนกันของข้อมูล ปัจจุบันถูกแทนที่ด้วย Switch</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Layer 2</span>
+            <h3>Switch (สวิตช์)</h3>
+            <p>เชื่อมต่ออุปกรณ์ในวง LAN เดียวกัน อ่านค่า <code>MAC Address</code> เพื่อส่งข้อมูลไปยังพอร์ตปลายทางที่ถูกต้องโดยตรง ลดการชนกัน</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-success">Layer 3</span>
+            <h3>Router (เราเตอร์)</h3>
+            <p>เชื่อมโยงเครือข่ายต่างวงเข้าด้วยกัน ใช้ <code>IP Address</code> และตารางเส้นทาง (Routing Table) เพื่อส่ง Packet ไปยังเครือข่ายปลายทาง</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Layer 2 (Wireless)</span>
+            <h3>Access Point (AP)</h3>
+            <p>ตัวกระจายสัญญาณไร้สาย Wi-Fi ทำหน้าที่เป็นสะพานเชื่อมอุปกรณ์ไร้สายเข้ากับเครือข่ายแบบใช้สาย (LAN)</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-warn">Layer 3–7</span>
+            <h3>Firewall &amp; Modem</h3>
+            <p><strong>Modem</strong> แปลงสัญญาณจากผู้ให้บริการอินเทอร์เน็ต (ISP) ส่วน <strong>Firewall</strong> ตรวจสอบและปิดกั้นทราฟฟิกที่ไม่ได้รับอนุญาต</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- IP Addressing -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">การระบุที่อยู่</span>
+          <h2>ระบบเลขที่อยู่ IP (IPv4 และ IPv6)</h2>
+          <p>IP Address เปรียบเสมือนบ้านเลขที่ของอุปกรณ์บนเครือข่าย เพื่อให้ Router ส่ง Packet ไปยังปลายทางได้ถูกต้อง</p>
+        </div>
+
+        <div class="card-grid cols-2">
+          <article class="card">
+            <span class="badge">IPv4 (32-bit)</span>
+            <h3>เลขที่อยู่รุ่นมาตรฐานเดิม</h3>
+            <p>เขียนเป็นเลขฐานสิบ 4 ชุดคั่นด้วยจุด เช่น <code>192.168.1.1</code> รองรับประมาณ 4.3 พันล้านหมายเลข ซึ่งเริ่มไม่เพียงพอกับอุปกรณ์ยุคใหม่</p>
+            <ul class="card-list">
+              <li><strong>Private IP Class A:</strong> <code>10.0.0.0 – 10.255.255.255</code></li>
+              <li><strong>Private IP Class B:</strong> <code>172.16.0.0 – 172.31.255.255</code></li>
+              <li><strong>Private IP Class C:</strong> <code>192.168.0.0 – 192.168.255.255</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-success">IPv6 (128-bit)</span>
+            <h3>เลขที่อยู่รุ่นใหม่สำหรับอนาคต</h3>
+            <p>เขียนเป็นเลขฐานสิบหก 8 ชุดคั่นด้วยโคลอน เช่น <code>2001:0db8:85a3::8a2e:0370:7334</code> รองรับจำนวนหมายเลขมหาศาลถึง 3.4&times;10<sup>38</sup></p>
+            <ul class="card-list">
+              <li>แก้ปัญหา IPv4 ขาดแคลนในยุค IoT และ 5G</li>
+              <li>ออกแบบให้ Routing มีประสิทธิภาพและรองรับความปลอดภัย IPsec ในตัว</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="info-box">
+          <strong>Subnet Mask คืออะไร?</strong>
+          <p>
+            <strong>Subnet Mask</strong> เช่น <code>255.255.255.0</code> (หรือเขียนแบบย่อว่า <code>/24</code>) ใช้แยกส่วนของ IP Address ออกเป็น
+            2 ส่วน คือ <em>Network ID</em> (บอกชื่อวงเครือข่าย) และ <em>Host ID</em> (บอกเลขประจำเครื่องภายในวงนั้น)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protocols & Ports -->
+    <section id="ports" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">บริการเครือข่าย</span>
+          <h2>โปรโตคอลและหมายเลขพอร์ตมาตรฐาน (Common Ports)</h2>
+          <p>หมายเลขพอร์ตช่วยให้เครื่องปลายทางแยกแยะได้ว่า Packet ที่ส่งเข้ามาควรส่งต่อไปให้แอปพลิเคชันหรือบริการใด</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>โปรโตคอล</th>
+                <th>พอร์ต (Port)</th>
+                <th>Transport</th>
+                <th>หน้าที่และการใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HTTP</strong></td>
+                <td><code>80</code></td>
+                <td>TCP</td>
+                <td>รับส่งข้อมูลหน้าเว็บไซต์แบบไม่เข้ารหัส</td>
+              </tr>
+              <tr>
+                <td><strong>HTTPS</strong></td>
+                <td><code>443</code></td>
+                <td>TCP</td>
+                <td>รับส่งข้อมูลหน้าเว็บไซต์แบบเข้ารหัสด้วย TLS/SSL (ปลอดภัย)</td>
+              </tr>
+              <tr>
+                <td><strong>DNS</strong></td>
+                <td><code>53</code></td>
+                <td>UDP / TCP</td>
+                <td>แปลงชื่อโดเมน (เช่น example.com) ให้เป็นหมายเลข IP Address</td>
+              </tr>
+              <tr>
+                <td><strong>DHCP</strong></td>
+                <td><code>67 / 68</code></td>
+                <td>UDP</td>
+                <td>แจกจ่าย IP Address, Subnet Mask และ Gateway ให้อุปกรณ์อัตโนมัติ</td>
+              </tr>
+              <tr>
+                <td><strong>SSH</strong></td>
+                <td><code>22</code></td>
+                <td>TCP</td>
+                <td>เชื่อมต่อและควบคุมเครื่องเซิร์ฟเวอร์ระยะไกลแบบเข้ารหัส</td>
+              </tr>
+              <tr>
+                <td><strong>FTP</strong></td>
+                <td><code>20 / 21</code></td>
+                <td>TCP</td>
+                <td>รับส่งและอัปโหลดไฟล์ระหว่างเครื่องลูกข่ายกับเซิร์ฟเวอร์</td>
+              </tr>
+              <tr>
+                <td><strong>SMTP / IMAP / POP3</strong></td>
+                <td><code>25 / 143 / 110</code></td>
+                <td>TCP</td>
+                <td>โปรโตคอลสำหรับส่งอีเมล (SMTP) และรับอีเมล (IMAP/POP3)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TCP vs UDP -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">ชั้นขนส่ง (Layer 4)</span>
+          <h2>เปรียบเทียบ TCP กับ UDP</h2>
+          <p>โปรโตคอลหลักใน Transport Layer มีจุดเด่นต่างกัน ขึ้นอยู่กับว่างานนั้นเน้นความครบถ้วนหรือความเร็วต่อเนื่อง</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อเปรียบเทียบ</th>
+                <th>TCP (Transmission Control Protocol)</th>
+                <th>UDP (User Datagram Protocol)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>รูปแบบการเชื่อมต่อ</strong></td>
+                <td>Connection-oriented (ทำ 3-Way Handshake ก่อนส่ง)</td>
+                <td>Connectionless (ส่งข้อมูลทันทีไม่ต้องตั้งค่าการเชื่อมต่อ)</td>
+              </tr>
+              <tr>
+                <td><strong>ความน่าเชื่อถือ</strong></td>
+                <td>สูงมาก — ตรวจสอบข้อมูลสูญหาย จัดเรียงลำดับ และส่งซ้ำให้ครบ</td>
+                <td>ไม่รับประกัน — ไม่ส่งซ้ำหากมีแพ็กเก็ตตกหล่น</td>
+              </tr>
+              <tr>
+                <td><strong>ความเร็วและ Overhead</strong></td>
+                <td>ช้ากว่าเล็กน้อย Header ขนาดใหญ่กว่า (20 bytes ขึ้นไป)</td>
+                <td>รวดเร็ว ความหน่วงต่ำ Header ขนาดเล็ก (8 bytes)</td>
+              </tr>
+              <tr>
+                <td><strong>ตัวอย่างการใช้งาน</strong></td>
+                <td>เว็บไซต์ (HTTP/HTTPS), อีเมล, ดาวน์โหลดไฟล์, SSH</td>
+                <td>วิดีโอคอล, สตรีมมิงสด, เกมออนไลน์, DNS, VoIP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
+          <p>
+            เว็บไซต์เพื่อการศึกษาด้านเครือข่ายคอมพิวเตอร์ พัฒนาด้วย HTML5, CSS3 และ JavaScript
+            เพื่อสรุปเนื้อหาสำคัญให้เข้าใจง่ายและเปิดใช้งานได้ทันทีผ่านเบราว์เซอร์
+          </p>
+        </div>
+        <div>
+          <h4>หมวดหมู่เนื้อหา</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
+            <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
+            <li><a href="security.html">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>บทเรียนที่เกี่ยวข้อง</h4>
+          <ul class="footer-links">
+            <li><a href="osi-tcpip.html">ทบทวน Layer 1–7</a></li>
+            <li><a href="security.html">เรียนรู้ความปลอดภัยเครือข่าย</a></li>
+            <li><a href="security.html#quiz">ทำแบบทดสอบ 5 ข้อ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>สื่อการเรียนรู้ Computer Network (ภาษาไทย)</span>
+        <span>สร้างด้วย Semantic HTML5 + External CSS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เครือข่ายคอมพิวเตอร์ (Computer Network) — หน้าหลัก</title>
+  <meta name="description" content="สื่อการเรียนรู้เครือข่ายคอมพิวเตอร์ภาษาไทย ครอบคลุมพื้นฐานเครือข่าย ประเภทเครือข่าย โทโพโลยี แบบจำลอง OSI อุปกรณ์ โปรโตคอล และความปลอดภัยเครือข่าย">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="หน้าหลักเครือข่ายคอมพิวเตอร์">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="18" cy="10" r="3" fill="#38bdf8"/>
+          <circle cx="10" cy="25" r="3" fill="#38bdf8"/>
+          <circle cx="26" cy="25" r="3" fill="#38bdf8"/>
+          <line x1="18" y1="13" x2="10" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="18" y1="13" x2="26" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="13" y1="25" x2="23" y2="25" stroke="#cbd5e1" stroke-width="1.8"/>
+        </svg>
+        <span>NetLearn TH</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html" class="nav-link active">หน้าหลัก</a></li>
+          <li><a href="osi-tcpip.html" class="nav-link">แบบจำลอง OSI &amp; TCP/IP</a></li>
+          <li><a href="devices-protocols.html" class="nav-link">อุปกรณ์ &amp; โปรโตคอล</a></li>
+          <li><a href="security.html" class="nav-link">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">สื่อการเรียนรู้ Computer Network</span>
+          <h1>เครือข่ายคอมพิวเตอร์<br>(Computer Network)</h1>
+          <p>
+            เรียนรู้หลักการทำงานของการสื่อสารข้อมูลและเครือข่ายคอมพิวเตอร์อย่างเป็นระบบ
+            ตั้งแต่โครงสร้างพื้นฐาน ประเภทเครือข่าย โทโพโลยี แบบจำลอง OSI และ TCP/IP
+            ไปจนถึงอุปกรณ์สำคัญ โปรโตคอล และความปลอดภัยไซเบอร์
+          </p>
+          <div class="hero-actions">
+            <a href="osi-tcpip.html" class="btn btn-primary">เรียนรู้แบบจำลอง OSI</a>
+            <a href="#fundamentals" class="btn btn-outline">สำรวจพื้นฐาน</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="แผนภาพจำลองการเชื่อมต่อเครือข่ายคอมพิวเตอร์">
+          <svg viewBox="0 0 420 260" fill="none" role="img" aria-labelledby="hero-diagram-title">
+            <title id="hero-diagram-title">แผนภาพจำลอง Client เชื่อมต่อผ่าน Switch และ Router ไปยัง Server และ Cloud</title>
+            <!-- Connection Lines -->
+            <line x1="76" y1="75" x2="175" y2="130" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <line x1="76" y1="185" x2="175" y2="130" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="215" y1="130" x2="295" y2="130" stroke="#22d3ee" stroke-width="3"/>
+            <line x1="335" y1="115" x2="365" y2="62" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="335" y1="145" x2="365" y2="198" stroke="#94a3b8" stroke-width="2.5"/>
+
+            <!-- Client 1 -->
+            <rect x="20" y="45" width="76" height="54" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="58" y="69" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Client PC</text>
+            <text x="58" y="86" text-anchor="middle" fill="#94a3b8" font-size="10">192.168.1.10</text>
+
+            <!-- Client 2 -->
+            <rect x="20" y="158" width="76" height="54" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="58" y="182" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Laptop</text>
+            <text x="58" y="199" text-anchor="middle" fill="#94a3b8" font-size="10">192.168.1.11</text>
+
+            <!-- Switch -->
+            <rect x="148" y="104" width="76" height="52" rx="8" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.8"/>
+            <text x="186" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Switch</text>
+            <text x="186" y="144" text-anchor="middle" fill="#e0f2fe" font-size="10">Layer 2 (MAC)</text>
+
+            <!-- Router -->
+            <circle cx="315" cy="130" r="28" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+            <text x="315" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Router</text>
+            <text x="315" y="143" text-anchor="middle" fill="#ccfbf1" font-size="9">Layer 3 (IP)</text>
+
+            <!-- Cloud / Internet -->
+            <rect x="332" y="24" width="76" height="48" rx="20" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+            <text x="370" y="46" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Internet</text>
+            <text x="370" y="61" text-anchor="middle" fill="#94a3b8" font-size="9">WAN / Cloud</text>
+
+            <!-- Server -->
+            <rect x="332" y="184" width="76" height="54" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="370" y="208" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Web Server</text>
+            <text x="370" y="225" text-anchor="middle" fill="#c4b5fd" font-size="10">Port 443</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Stats Bar -->
+    <div class="container stats-strip">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value">4</span>
+          <span class="stat-label">ประเภทหลักของเครือข่าย (PAN–WAN)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">7 ชั้น</span>
+          <span class="stat-label">มาตรฐานแบบจำลอง OSI Model</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">4 ชั้น</span>
+          <span class="stat-label">สถาปัตยกรรม TCP/IP Suite</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">3 หลัก</span>
+          <span class="stat-label">ความมั่นคง CIA Triad</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: What is Computer Network & 5 Components -->
+    <section id="fundamentals" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">บทที่ 1 • พื้นฐาน</span>
+          <h2>เครือข่ายคอมพิวเตอร์คืออะไร และองค์ประกอบ 5 ประการ</h2>
+          <p>
+            <strong>เครือข่ายคอมพิวเตอร์ (Computer Network)</strong> คือการเชื่อมต่อคอมพิวเตอร์และอุปกรณ์ตั้งแต่ 2 เครื่องขึ้นไป
+            ผ่านสื่อกลางส่งข้อมูล เพื่อแลกเปลี่ยนข้อมูล ใช้ทรัพยากรร่วมกัน (เช่น เครื่องพิมพ์ ฐานข้อมูล อินเทอร์เน็ต) และสื่อสารกันได้อย่างรวดเร็ว
+          </p>
+        </div>
+
+        <div class="card-grid cols-5">
+          <article class="card">
+            <span class="badge">1. Sender</span>
+            <h3>ผู้ส่งข้อมูล</h3>
+            <p>อุปกรณ์ต้นทางที่สร้างและส่งข้อมูลเข้าสู่เครือข่าย เช่น เครื่องคอมพิวเตอร์ สมาร์ตโฟน หรือเซิร์ฟเวอร์</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">2. Receiver</span>
+            <h3>ผู้รับข้อมูล</h3>
+            <p>อุปกรณ์ปลายทางที่รับและประมวลผลข้อมูลที่ส่งมา เช่น เครื่องลูกข่าย ปริ้นเตอร์เครือข่าย หรือเว็บเซิร์ฟเวอร์</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">3. Message</span>
+            <h3>ข้อมูลข่าวสาร</h3>
+            <p>เนื้อหาที่สื่อสารกันในรูปแบบข้อความ ภาพ เสียง วิดีโอ หรือไฟล์ดิจิทัลที่ถูกแบ่งเป็น Packet</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">4. Medium</span>
+            <h3>สื่อกลางส่งข้อมูล</h3>
+            <p>เส้นทางลำเลียงสัญญาณ ทั้งแบบมีสาย (สาย UTP, Fiber Optic) และไร้สาย (Wi-Fi, คลื่นวิทยุ, 5G)</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">5. Protocol</span>
+            <h3>ข้อตกลงการสื่อสาร</h3>
+            <p>กฎเกณฑ์มาตรฐานที่กำหนดรูปแบบและลำดับการรับส่งข้อมูลเพื่อให้คุยกันเข้าใจ เช่น TCP/IP, HTTP, DNS</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Network Types -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">บทที่ 2 • ขอบเขตพื้นที่</span>
+          <h2>ประเภทของเครือข่ายตามขนาดพื้นที่</h2>
+          <p>การแบ่งประเภทเครือข่ายตามระยะทางและขอบเขตการให้บริการ ช่วยให้เลือกเทคโนโลยีและอุปกรณ์ได้เหมาะสม</p>
+        </div>
+
+        <div class="card-grid cols-4">
+          <article class="card">
+            <span class="badge">PAN</span>
+            <h3>Personal Area Network</h3>
+            <p>เครือข่ายส่วนบุคคล ระยะใกล้รอบตัว 1–10 เมตร เชื่อมต่ออุปกรณ์พกพา เช่น หูฟัง Bluetooth หรือเมาส์ไร้สายกับโน้ตบุ๊ก</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">LAN</span>
+            <h3>Local Area Network</h3>
+            <p>เครือข่ายเฉพาะที่ภายในบ้าน ห้องเรียน หรืออาคารสำนักงาน ความเร็วสูง (100 Mbps – 10 Gbps+) ดูแลและติดตั้งง่าย</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">MAN</span>
+            <h3>Metropolitan Area Network</h3>
+            <p>เครือข่ายระดับเมืองหรือวิทยาเขตขนาดใหญ่ เชื่อมต่อหลาย LAN เข้าด้วยกันในระยะหลายกิโลเมตร เช่น เครือข่ายมหาวิทยาลัย</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">WAN</span>
+            <h3>Wide Area Network</h3>
+            <p>เครือข่ายบริเวณกว้างข้ามจังหวัด ประเทศ หรือทั่วโลก ใช้อินเทอร์เน็ตและเส้นทาง Fiber/ดาวเทียม เช่น ระบบธนาคารระหว่างสาขา</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ประเภท</th>
+                <th>ระยะทางโดยประมาณ</th>
+                <th>เทคโนโลยีที่นิยม</th>
+                <th>ความเร็วทั่วไป</th>
+                <th>ตัวอย่างการใช้งานจริง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PAN</strong></td>
+                <td>ไม่เกิน 10 เมตร</td>
+                <td>Bluetooth, NFC, USB, Zigbee</td>
+                <td>ต่ำ – ปานกลาง</td>
+                <td>เชื่อมต่อสมาร์ตวอตช์ หูฟังไร้สาย AirDrop</td>
+              </tr>
+              <tr>
+                <td><strong>LAN</strong></td>
+                <td>10 เมตร – 1 กิโลเมตร</td>
+                <td>Ethernet (UTP Cat6), Wi-Fi 6/6E</td>
+                <td>สูงมาก (1–10 Gbps)</td>
+                <td>เครือข่ายในบ้าน ห้องแล็บ สำนักงาน</td>
+              </tr>
+              <tr>
+                <td><strong>MAN</strong></td>
+                <td>1 – 50 กิโลเมตร</td>
+                <td>Fiber Optic, Metro Ethernet</td>
+                <td>สูง</td>
+                <td>เชื่อมสำนักงานเขตเทศบาล วิทยาเขตหลายอาคาร</td>
+              </tr>
+              <tr>
+                <td><strong>WAN</strong></td>
+                <td>มากกว่า 50 กิโลเมตร / ทั่วโลก</td>
+                <td>MPLS, Fiber ใต้ทะเล, 4G/5G, ดาวเทียม</td>
+                <td>ปานกลาง – สูง (ขึ้นกับแพ็กเกจ)</td>
+                <td>อินเทอร์เน็ต เครือข่ายสาขาบริษัทข้ามประเทศ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Network Topologies -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">บทที่ 3 • โครงสร้างการเชื่อมต่อ</span>
+          <h2>โทโพโลยีเครือข่าย (Network Topologies)</h2>
+          <p>รูปแบบการจัดวางสายสัญญาณและการเชื่อมต่ออุปกรณ์ในเครือข่าย มีผลโดยตรงต่อความเสถียร ต้นทุน และการแก้ไขปัญหา</p>
+        </div>
+
+        <div class="card-grid cols-2">
+          <!-- Bus -->
+          <article class="card">
+            <div class="topology-diagram">
+              <svg class="topology-svg" viewBox="0 0 320 110" fill="none" role="img" aria-label="แผนภาพโทโพโลยีแบบ Bus">
+                <line x1="30" y1="55" x2="290" y2="55" stroke="#0284c7" stroke-width="4"/>
+                <rect x="20" y="47" width="10" height="16" fill="#0f172a"/>
+                <rect x="290" y="47" width="10" height="16" fill="#0f172a"/>
+                <line x1="80" y1="55" x2="80" y2="24" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="55" x2="160" y2="86" stroke="#64748b" stroke-width="2"/>
+                <line x1="240" y1="55" x2="240" y2="24" stroke="#64748b" stroke-width="2"/>
+                <circle cx="80" cy="20" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="160" cy="90" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="240" cy="20" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="badge badge-dark">Bus Topology</span>
+            <h3>แบบบัส (Bus)</h3>
+            <p>ทุกเครื่องเชื่อมต่อเข้ากับสายแกนหลัก (Backbone) เส้นเดียวกัน โดยมีตัวปิดปลายสาย (Terminator) ทั้งสองด้าน</p>
+            <ul class="card-list">
+              <li><strong>ข้อดี:</strong> ใช้สายสัญญาณน้อย ติดตั้งง่าย ประหยัดต้นทุนในเครือข่ายเล็ก</li>
+              <li><strong>ข้อเสีย:</strong> หากสายหลักขาดทั้งเครือข่ายจะล่ม และเกิดการชนกันของข้อมูลได้ง่าย</li>
+            </ul>
+          </article>
+
+          <!-- Star -->
+          <article class="card">
+            <div class="topology-diagram">
+              <svg class="topology-svg" viewBox="0 0 320 110" fill="none" role="img" aria-label="แผนภาพโทโพโลยีแบบ Star">
+                <line x1="160" y1="55" x2="70" y2="22" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="55" x2="250" y2="22" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="55" x2="70" y2="88" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="55" x2="250" y2="88" stroke="#64748b" stroke-width="2"/>
+                <rect x="138" y="41" width="44" height="28" rx="6" fill="#0284c7"/>
+                <text x="160" y="59" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Switch</text>
+                <circle cx="70" cy="22" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="250" cy="22" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="70" cy="88" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="250" cy="88" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="badge">Star Topology (นิยมสูงสุด)</span>
+            <h3>แบบดาว (Star)</h3>
+            <p>ทุกเครื่องเชื่อมตรงมายังอุปกรณ์ศูนย์กลาง เช่น Switch หรือ Hub เพื่อควบคุมการส่งข้อมูล</p>
+            <ul class="card-list">
+              <li><strong>ข้อดี:</strong> หากสายเครื่องใดขาดไม่กระทบเครื่องอื่น เพิ่ม/ถอดเครื่องและตรวจซ่อมง่าย</li>
+              <li><strong>ข้อเสีย:</strong> หาก Switch ศูนย์กลางเสียทั้งวงจะใช้งานไม่ได้ และใช้สายมากกว่าแบบ Bus</li>
+            </ul>
+          </article>
+
+          <!-- Ring -->
+          <article class="card">
+            <div class="topology-diagram">
+              <svg class="topology-svg" viewBox="0 0 320 110" fill="none" role="img" aria-label="แผนภาพโทโพโลยีแบบ Ring">
+                <ellipse cx="160" cy="55" rx="75" ry="36" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="160" cy="19" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="235" cy="55" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="160" cy="91" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="85" cy="55" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="badge badge-dark">Ring Topology</span>
+            <h3>แบบวงแหวน (Ring)</h3>
+            <p>เครื่องแต่ละเครื่องเชื่อมต่อเรียงต่อกันเป็นวงปิด ข้อมูลส่งต่อเป็นทอด ๆ ในทิศทางเดียวกันด้วย Token</p>
+            <ul class="card-list">
+              <li><strong>ข้อดี:</strong> ลดการชนกันของข้อมูลเพราะส่งตามสิทธิ์ Token และระยะส่งสม่ำเสมอ</li>
+              <li><strong>ข้อเสีย:</strong> หากจุดหนึ่งเสียในวงแหวนเดี่ยว ระบบสื่อสารอาจหยุดชะงัก และเพิ่มเครื่องยาก</li>
+            </ul>
+          </article>
+
+          <!-- Mesh -->
+          <article class="card">
+            <div class="topology-diagram">
+              <svg class="topology-svg" viewBox="0 0 320 110" fill="none" role="img" aria-label="แผนภาพโทโพโลยีแบบ Mesh">
+                <line x1="90" y1="22" x2="230" y2="22" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="90" y1="88" x2="230" y2="88" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="90" y1="22" x2="90" y2="88" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="230" y1="22" x2="230" y2="88" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="90" y1="22" x2="230" y2="88" stroke="#0284c7" stroke-width="2"/>
+                <line x1="230" y1="22" x2="90" y2="88" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="90" cy="22" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="230" cy="22" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="90" cy="88" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="230" cy="88" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="badge badge-success">Mesh Topology (เสถียรสูงสุด)</span>
+            <h3>แบบตาข่าย (Mesh)</h3>
+            <p>อุปกรณ์เชื่อมต่อถึงกันหลายเส้นทาง (Full Mesh หรือ Partial Mesh) ทำให้มีเส้นทางสำรองตลอดเวลา</p>
+            <ul class="card-list">
+              <li><strong>ข้อดี:</strong> ทนทานต่อความเสียหายสูงมาก หากเส้นทางหนึ่งขาดสามารถเปลี่ยนเส้นทางทันที</li>
+              <li><strong>ข้อเสีย:</strong> ต้นทุนสายและการตั้งค่าสูงมาก นิยมใช้ในเครือข่ายแกนหลัก (Backbone) และ Data Center</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Explore Further -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">บทเรียนถัดไป</span>
+          <h2>เจาะลึกหัวข้อสำคัญของเครือข่ายคอมพิวเตอร์</h2>
+          <p>เลือกศึกษาต่อในหัวข้อเฉพาะทางเพื่อเข้าใจการทำงานตั้งแต่ระดับสายสัญญาณจนถึงการป้องกันภัยคุกคาม</p>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="card">
+            <span class="badge">หัวข้อที่ 1</span>
+            <h3>แบบจำลอง OSI &amp; TCP/IP</h3>
+            <p>เข้าใจสถาปัตยกรรม 7 ชั้นของ OSI เทียบกับ 4 ชั้นของ TCP/IP พร้อมการทำงานของ Encapsulation</p>
+            <p><a href="osi-tcpip.html" class="btn btn-secondary">เปิดอ่านบทเรียน &rarr;</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge">หัวข้อที่ 2</span>
+            <h3>อุปกรณ์เครือข่าย IP &amp; โปรโตคอล</h3>
+            <p>หน้าที่ของ Switch, Router, Firewall ความต่าง IPv4/IPv6 พอร์ตมาตรฐาน และเปรียบเทียบ TCP กับ UDP</p>
+            <p><a href="devices-protocols.html" class="btn btn-secondary">เปิดอ่านบทเรียน &rarr;</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge">หัวข้อที่ 3</span>
+            <h3>ความปลอดภัย &amp; แบบทดสอบ</h3>
+            <p>หลักการ CIA Triad ภัยคุกคามไซเบอร์ แนวทางป้องกัน พร้อมแบบทดสอบวัดความรู้ 5 ข้อแบบตรวจผลทันที</p>
+            <p><a href="security.html" class="btn btn-secondary">ทำแบบทดสอบ &rarr;</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
+          <p>
+            เว็บไซต์เพื่อการศึกษาด้านเครือข่ายคอมพิวเตอร์ พัฒนาด้วย HTML5, CSS3 และ JavaScript
+            เพื่อสรุปเนื้อหาสำคัญให้เข้าใจง่ายและเปิดใช้งานได้ทันทีผ่านเบราว์เซอร์
+          </p>
+        </div>
+        <div>
+          <h4>หมวดหมู่เนื้อหา</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
+            <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
+            <li><a href="security.html">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>หัวข้อแนะนำ</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#fundamentals">องค์ประกอบ 5 ประการ</a></li>
+            <li><a href="osi-tcpip.html#osi-layers">ตาราง OSI 7 ชั้น</a></li>
+            <li><a href="devices-protocols.html#ports">พอร์ตมาตรฐานสำคัญ</a></li>
+            <li><a href="security.html#quiz">แบบทดสอบ 5 ข้อ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>สื่อการเรียนรู้ Computer Network (ภาษาไทย)</span>
+        <span>สร้างด้วย Semantic HTML5 + External CSS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
