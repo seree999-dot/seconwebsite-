@@ -102,6 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof refreshQuizUI === 'function') {
       refreshQuizUI();
     }
+
+    window.dispatchEvent(
+      new CustomEvent('netlearn:langchange', { detail: { lang: currentLang } })
+    );
   };
 
   if (themeBtn) {
