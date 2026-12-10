@@ -8,12 +8,11 @@
   const OPEN_STATE_KEY = 'netlearn-chat-open';
   const API_KEY_STORAGE = 'netlearn-google-api-key';
   const API_MODEL_STORAGE = 'netlearn-google-api-model';
-  const DEFAULT_MODEL = 'gemini-2.5-flash';
+  const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
   const SUPPORTED_MODELS = [
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
+    'gemini-3.5-flash-lite',
     'gemini-3.5-flash',
-    'gemini-3.5-flash-lite'
+    'gemini-3.8-flash'
   ];
 
   const KNOWLEDGE_BASE = [
