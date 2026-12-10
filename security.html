@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-title-en="Network Security — Computer Network">
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand" aria-label="หน้าหลักเครือข่ายคอมพิวเตอร์">
@@ -27,25 +27,31 @@
         <span>NetLearn TH</span>
       </a>
 
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+      <div class="nav-right">
+        <nav aria-label="เมนูหลัก">
+          <ul id="primary-nav" class="nav-links">
+            <li><a href="index.html" class="nav-link" data-en="Home">หน้าหลัก</a></li>
+            <li><a href="osi-tcpip.html" class="nav-link" data-en="OSI &amp; TCP/IP">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html" class="nav-link" data-en="Devices &amp; Protocols">อุปกรณ์ &amp; โปรโตคอล</a></li>
+            <li><a href="security.html" class="nav-link active" data-en="Security">ความปลอดภัย</a></li>
+            <li><a href="quiz.html" class="nav-link" data-en="Quiz">แบบทดสอบ</a></li>
+          </ul>
+        </nav>
 
-      <nav aria-label="เมนูหลัก">
-        <ul id="primary-nav" class="nav-links">
-          <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
-          <li><a href="osi-tcpip.html" class="nav-link">แบบจำลอง OSI &amp; TCP/IP</a></li>
-          <li><a href="devices-protocols.html" class="nav-link">อุปกรณ์ &amp; โปรโตคอล</a></li>
-          <li><a href="security.html" class="nav-link active">ความปลอดภัย</a></li>
-          <li><a href="quiz.html" class="nav-link">แบบทดสอบ</a></li>
-        </ul>
-      </nav>
+        <div class="nav-controls">
+          <button type="button" id="theme-toggle" class="control-btn" aria-pressed="false">🌙 กลางคืน</button>
+          <button type="button" id="lang-toggle" class="control-btn">🌐 EN</button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>ความปลอดภัยเครือข่าย (Network Security)</h1>
-        <p>
+        <h1 data-en="Network Security">ความปลอดภัยเครือข่าย (Network Security)</h1>
+        <p data-en="Build a strong cybersecurity foundation with the CIA Triad, understand common network attacks, and learn essential defense practices.">
           ปูพื้นฐานความมั่นคงปลอดภัยสารสนเทศด้วยหลัก CIA Triad รู้จักภัยคุกคามยอดฮิต
           และแนวทางการป้องกันเครือข่ายคอมพิวเตอร์อย่างเป็นระบบ
         </p>
@@ -56,9 +62,9 @@
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">หลักการพื้นฐานความมั่นคง</span>
-          <h2>เสาหลักความปลอดภัยเครือข่าย (CIA Triad)</h2>
-          <p>แนวคิดหลัก 3 ประการที่ใช้ออกแบบนโยบายและระบบป้องกันข้อมูลในองค์กร</p>
+          <span class="section-kicker" data-en="Core Security Principles">หลักการพื้นฐานความมั่นคง</span>
+          <h2 data-en="Three Pillars of Security (CIA Triad)">เสาหลักความปลอดภัยเครือข่าย (CIA Triad)</h2>
+          <p data-en="Three foundational principles guiding organizational security policies and system design.">แนวคิดหลัก 3 ประการที่ใช้ออกแบบนโยบายและระบบป้องกันข้อมูลในองค์กร</p>
         </div>
 
         <div class="cia-layout">
@@ -83,20 +89,20 @@
           <div class="card-grid cols-3">
             <article class="card">
               <span class="badge">C — Confidentiality</span>
-              <h3>ความลับของข้อมูล</h3>
-              <p>ป้องกันไม่ให้ผู้ที่ไม่มีสิทธิ์เข้าถึงหรืออ่านข้อมูลได้ เช่น การเข้ารหัส (Encryption), HTTPS และระบบยืนยันตัวตน</p>
+              <h3 data-en="Confidentiality">ความลับของข้อมูล</h3>
+              <p data-en="Prevents unauthorized users from accessing or reading sensitive data via encryption, HTTPS, and access control.">ป้องกันไม่ให้ผู้ที่ไม่มีสิทธิ์เข้าถึงหรืออ่านข้อมูลได้ เช่น การเข้ารหัส (Encryption), HTTPS และระบบยืนยันตัวตน</p>
             </article>
 
             <article class="card">
               <span class="badge badge-success">I — Integrity</span>
-              <h3>ความถูกต้องสมบูรณ์</h3>
-              <p>รับรองว่าข้อมูลไม่ถูกแก้ไขหรือปลอมแปลงระหว่างส่ง เช่น การใช้ Hash (SHA-256) และ Digital Signature</p>
+              <h3 data-en="Integrity">ความถูกต้องสมบูรณ์</h3>
+              <p data-en="Ensures data is not altered or tampered with in transit using cryptographic hashes (SHA-256) and digital signatures.">รับรองว่าข้อมูลไม่ถูกแก้ไขหรือปลอมแปลงระหว่างส่ง เช่น การใช้ Hash (SHA-256) และ Digital Signature</p>
             </article>
 
             <article class="card">
               <span class="badge badge-dark">A — Availability</span>
-              <h3>ความพร้อมใช้งาน</h3>
-              <p>ระบบและเครือข่ายต้องพร้อมให้บริการผู้มีสิทธิ์ตลอดเวลา เช่น ระบบสำรองข้อมูล, Load Balancer และการป้องกัน DDoS</p>
+              <h3 data-en="Availability">ความพร้อมใช้งาน</h3>
+              <p data-en="Keeps systems and networks accessible to authorized users through backups, load balancers, and DDoS mitigation.">ระบบและเครือข่ายต้องพร้อมให้บริการผู้มีสิทธิ์ตลอดเวลา เช่น ระบบสำรองข้อมูล, Load Balancer และการป้องกัน DDoS</p>
             </article>
           </div>
         </div>
@@ -107,48 +113,48 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">ภัยคุกคามและแนวทางป้องกัน</span>
-          <h2>การโจมตีที่พบบ่อยและเครื่องมือป้องกัน</h2>
-          <p>การเข้าใจรูปแบบการโจมตีช่วยให้เลือกใช้มาตรการป้องกันได้อย่างตรงจุด</p>
+          <span class="section-kicker" data-en="Threats &amp; Countermeasures">ภัยคุกคามและแนวทางป้องกัน</span>
+          <h2 data-en="Common Attacks &amp; Core Defenses">การโจมตีที่พบบ่อยและเครื่องมือป้องกัน</h2>
+          <p data-en="Understanding attack patterns helps administrators choose effective defensive controls.">การเข้าใจรูปแบบการโจมตีช่วยให้เลือกใช้มาตรการป้องกันได้อย่างตรงจุด</p>
         </div>
 
         <div class="card-grid cols-2">
           <article class="card">
-            <span class="badge badge-danger">ภัยคุกคาม (Common Threats)</span>
-            <h3>รูปแบบการโจมตีเครือข่ายที่พบบ่อย</h3>
+            <span class="badge badge-danger" data-en="Common Threats">ภัยคุกคาม (Common Threats)</span>
+            <h3 data-en="Frequent Network Attacks">รูปแบบการโจมตีเครือข่ายที่พบบ่อย</h3>
             <ul class="card-list">
-              <li><strong>Phishing:</strong> หลอกลวงผ่านอีเมลหรือเว็บไซต์ปลอมเพื่อขโมยรหัสผ่าน</li>
-              <li><strong>DDoS (Distributed Denial of Service):</strong> ส่งทราฟฟิกจำนวนมหาศาลให้ระบบล่ม</li>
-              <li><strong>Man-in-the-Middle (MitM):</strong> ดักฟังหรือแก้ไขข้อมูลระหว่างทางบนเครือข่ายสาธารณะ</li>
-              <li><strong>Ransomware &amp; Malware:</strong> มัลแวร์เข้ารหัสไฟล์เรียกค่าไถ่หรือแพร่กระจายใน LAN</li>
+              <li data-en="<strong>Phishing:</strong> Deceptive emails or fake websites designed to steal credentials."><strong>Phishing:</strong> หลอกลวงผ่านอีเมลหรือเว็บไซต์ปลอมเพื่อขโมยรหัสผ่าน</li>
+              <li data-en="<strong>DDoS (Distributed Denial of Service):</strong> Floods a target with massive traffic until services crash."><strong>DDoS (Distributed Denial of Service):</strong> ส่งทราฟฟิกจำนวนมหาศาลให้ระบบล่ม</li>
+              <li data-en="<strong>Man-in-the-Middle (MitM):</strong> Eavesdrops on or alters traffic across untrusted networks."><strong>Man-in-the-Middle (MitM):</strong> ดักฟังหรือแก้ไขข้อมูลระหว่างทางบนเครือข่ายสาธารณะ</li>
+              <li data-en="<strong>Ransomware &amp; Malware:</strong> Encrypts files for ransom or spreads laterally across a LAN."><strong>Ransomware &amp; Malware:</strong> มัลแวร์เข้ารหัสไฟล์เรียกค่าไถ่หรือแพร่กระจายใน LAN</li>
             </ul>
           </article>
 
           <article class="card">
-            <span class="badge badge-success">การป้องกัน (Core Defenses)</span>
-            <h3>แนวทางป้องกันเครือข่ายเบื้องต้น</h3>
+            <span class="badge badge-success" data-en="Core Defenses">การป้องกัน (Core Defenses)</span>
+            <h3 data-en="Essential Network Protections">แนวทางป้องกันเครือข่ายเบื้องต้น</h3>
             <ul class="card-list">
-              <li><strong>Firewall &amp; IDS/IPS:</strong> คัดกรองพอร์ตและตรวจจับพฤติกรรมน่าสงสัยแบบเรียลไทม์</li>
-              <li><strong>TLS / HTTPS &amp; VPN:</strong> เข้ารหัสการสื่อสาร ป้องกันการดักฟังข้อมูลผ่านอินเทอร์เน็ต</li>
-              <li><strong>Wi-Fi WPA3:</strong> ใช้มาตรฐานเข้ารหัสไร้สายรุ่นใหม่และรหัสผ่านที่รัดกุม</li>
-              <li><strong>MFA / 2FA &amp; Patching:</strong> ยืนยันตัวตนหลายชั้นและอัปเดตซอฟต์แวร์สม่ำเสมอ</li>
+              <li data-en="<strong>Firewall &amp; IDS/IPS:</strong> Filter ports and detect suspicious behavior in real time."><strong>Firewall &amp; IDS/IPS:</strong> คัดกรองพอร์ตและตรวจจับพฤติกรรมน่าสงสัยแบบเรียลไทม์</li>
+              <li data-en="<strong>TLS / HTTPS &amp; VPN:</strong> Encrypt data in transit to prevent eavesdropping over the Internet."><strong>TLS / HTTPS &amp; VPN:</strong> เข้ารหัสการสื่อสาร ป้องกันการดักฟังข้อมูลผ่านอินเทอร์เน็ต</li>
+              <li data-en="<strong>Wi-Fi WPA3:</strong> Use modern wireless encryption with strong passphrases."><strong>Wi-Fi WPA3:</strong> ใช้มาตรฐานเข้ารหัสไร้สายรุ่นใหม่และรหัสผ่านที่รัดกุม</li>
+              <li data-en="<strong>MFA / 2FA &amp; Patching:</strong> Enable multi-factor authentication and keep software updated."><strong>MFA / 2FA &amp; Patching:</strong> ยืนยันตัวตนหลายชั้นและอัปเดตซอฟต์แวร์สม่ำเสมอ</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Quiz Call-to-Action -->
+    <!-- Quiz CTA -->
     <section class="section">
       <div class="container">
         <div class="card">
-          <span class="badge badge-success">พร้อมวัดความรู้หรือยัง?</span>
-          <h3>แบบทดสอบเครือข่ายคอมพิวเตอร์ (ปรนัย 5 ตัวเลือก จำนวน 10 ข้อ)</h3>
-          <p>
+          <span class="badge badge-success" data-en="Ready to Test Your Knowledge?">พร้อมวัดความรู้หรือยัง?</span>
+          <h3 data-en="Computer Network Quiz (10 Questions, 5 Choices Each)">แบบทดสอบเครือข่ายคอมพิวเตอร์ (ปรนัย 5 ตัวเลือก จำนวน 10 ข้อ)</h3>
+          <p data-en="Check your understanding of network fundamentals, topologies, OSI layers, devices, protocols, and security with instant scoring and explanations.">
             ทดสอบความเข้าใจทั้งหมดตั้งแต่พื้นฐานเครือข่าย โทโพโลยี แบบจำลอง OSI อุปกรณ์ โปรโตคอล และความปลอดภัยเครือข่าย
             พร้อมระบบตรวจคะแนนและคำอธิบายเฉลยครบทุกข้อ
           </p>
-          <p><a href="quiz.html" class="btn btn-primary">ไปหน้าทำแบบทดสอบ 10 ข้อ &rarr;</a></p>
+          <p><a href="quiz.html" class="btn btn-primary" data-en="Go to 10-Question Quiz &rarr;">ไปหน้าทำแบบทดสอบ 10 ข้อ &rarr;</a></p>
         </div>
       </div>
     </section>
@@ -158,35 +164,35 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
-          <p>
+          <h4 data-en="NetLearn TH — Computer Networks">NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
+          <p data-en="An educational Computer Network website built with HTML5, CSS3, and JavaScript featuring Day/Night mode and Thai/English support.">
             เว็บไซต์เพื่อการศึกษาด้านเครือข่ายคอมพิวเตอร์ พัฒนาด้วย HTML5, CSS3 และ JavaScript
-            เพื่อสรุปเนื้อหาสำคัญให้เข้าใจง่ายและเปิดใช้งานได้ทันทีผ่านเบราว์เซอร์
+            รองรับโหมดกลางวัน/กลางคืน และสลับภาษาไทย/อังกฤษได้ทันที
           </p>
         </div>
         <div>
-          <h4>หมวดหมู่เนื้อหา</h4>
+          <h4 data-en="Pages">หมวดหมู่เนื้อหา</h4>
           <ul class="footer-links">
-            <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
-            <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
-            <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
-            <li><a href="security.html">ความปลอดภัยเครือข่าย</a></li>
-            <li><a href="quiz.html">แบบทดสอบ 10 ข้อ</a></li>
+            <li><a href="index.html" data-en="Home: Network Fundamentals">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
+            <li><a href="osi-tcpip.html" data-en="OSI &amp; TCP/IP Models">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html" data-en="Devices, IP &amp; Protocols">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
+            <li><a href="security.html" data-en="Network Security">ความปลอดภัยเครือข่าย</a></li>
+            <li><a href="quiz.html" data-en="10-Question Quiz">แบบทดสอบ 10 ข้อ</a></li>
           </ul>
         </div>
         <div>
-          <h4>กลับไปทบทวน</h4>
+          <h4 data-en="Review Lessons">กลับไปทบทวน</h4>
           <ul class="footer-links">
-            <li><a href="index.html">พื้นฐานและโทโพโลยี</a></li>
-            <li><a href="osi-tcpip.html">OSI 7 Layers</a></li>
-            <li><a href="devices-protocols.html">IP Address &amp; TCP/UDP</a></li>
-            <li><a href="quiz.html">ทำแบบทดสอบ 10 ข้อ</a></li>
+            <li><a href="index.html" data-en="Fundamentals &amp; Topologies">พื้นฐานและโทโพโลยี</a></li>
+            <li><a href="osi-tcpip.html" data-en="OSI 7 Layers">OSI 7 Layers</a></li>
+            <li><a href="devices-protocols.html" data-en="IP Address &amp; TCP/UDP">IP Address &amp; TCP/UDP</a></li>
+            <li><a href="quiz.html" data-en="Take 10-Question Quiz">ทำแบบทดสอบ 10 ข้อ</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>สื่อการเรียนรู้ Computer Network (ภาษาไทย)</span>
-        <span>สร้างด้วย Semantic HTML5 + External CSS</span>
+        <span data-en="Computer Network Learning Resource (TH / EN)">สื่อการเรียนรู้ Computer Network (ภาษาไทย / English)</span>
+        <span data-en="Built with Semantic HTML5 + External CSS">สร้างด้วย Semantic HTML5 + External CSS</span>
       </div>
     </div>
   </footer>
