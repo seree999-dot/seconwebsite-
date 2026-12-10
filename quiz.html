@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบเครือข่ายคอมพิวเตอร์ (10 ข้อ) — NetLearn TH</title>
+  <meta name="description" content="แบบทดสอบปรนัย 5 ตัวเลือก จำนวน 10 ข้อ ครอบคลุมเนื้อหาพื้นฐานเครือข่ายคอมพิวเตอร์ โทโพโลยี OSI Model อุปกรณ์ โปรโตคอล IP และความปลอดภัยเครือข่าย">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="หน้าหลักเครือข่ายคอมพิวเตอร์">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="18" cy="10" r="3" fill="#38bdf8"/>
+          <circle cx="10" cy="25" r="3" fill="#38bdf8"/>
+          <circle cx="26" cy="25" r="3" fill="#38bdf8"/>
+          <line x1="18" y1="13" x2="10" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="18" y1="13" x2="26" y2="22" stroke="#cbd5e1" stroke-width="1.8"/>
+          <line x1="13" y1="25" x2="23" y2="25" stroke="#cbd5e1" stroke-width="1.8"/>
+        </svg>
+        <span>NetLearn TH</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">เมนู</button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+          <li><a href="osi-tcpip.html" class="nav-link">แบบจำลอง OSI &amp; TCP/IP</a></li>
+          <li><a href="devices-protocols.html" class="nav-link">อุปกรณ์ &amp; โปรโตคอล</a></li>
+          <li><a href="security.html" class="nav-link">ความปลอดภัย</a></li>
+          <li><a href="quiz.html" class="nav-link active">แบบทดสอบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>แบบทดสอบเครือข่ายคอมพิวเตอร์</h1>
+        <p>
+          แบบทดสอบปรนัย 5 ตัวเลือก (ก–จ) จำนวน 10 ข้อ ครอบคลุมเนื้อหาพื้นฐานเครือข่าย โทโพโลยี
+          แบบจำลอง OSI &amp; TCP/IP อุปกรณ์เครือข่าย IP Address โปรโตคอล และความปลอดภัยไซเบอร์
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container quiz-container">
+        <div class="quiz-toolbar">
+          <div>
+            <strong>คำชี้แจง:</strong> เลือกคำตอบที่ถูกต้องที่สุดเพียง 1 ตัวเลือกในแต่ละข้อ แล้วกดปุ่ม "ตรวจคำตอบ"
+          </div>
+          <span id="quiz-progress" class="badge">ตอบแล้ว 0 / 10 ข้อ</span>
+        </div>
+
+        <form id="network-quiz">
+          <!-- ข้อ 1 -->
+          <article class="quiz-card">
+            <p class="quiz-question">1. เครือข่ายที่เชื่อมต่อคอมพิวเตอร์ภายในบ้าน ห้องปฏิบัติการ หรืออาคารสำนักงานขนาดเล็ก เรียกว่าเครือข่ายประเภทใด?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q1" value="a"><span>ก. PAN (Personal Area Network)</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="b"><span>ข. LAN (Local Area Network)</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="c"><span>ค. MAN (Metropolitan Area Network)</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="d"><span>ง. WAN (Wide Area Network)</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="e"><span>จ. SAN (Storage Area Network)</span></label>
+            </div>
+            <div id="feedback-q1" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 2 -->
+          <article class="quiz-card">
+            <p class="quiz-question">2. โทโพโลยีเครือข่ายรูปแบบใดที่เชื่อมต่อทุกเครื่องเข้ากับอุปกรณ์ศูนย์กลาง (เช่น Switch) และหากสายของเครื่องใดขาดจะไม่กระทบกับเครื่องอื่น?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q2" value="a"><span>ก. Bus Topology</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="b"><span>ข. Ring Topology</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="c"><span>ค. Star Topology</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="d"><span>ง. Daisy Chain Topology</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="e"><span>จ. Point-to-Point Topology</span></label>
+            </div>
+            <div id="feedback-q2" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 3 -->
+          <article class="quiz-card">
+            <p class="quiz-question">3. ในองค์ประกอบพื้นฐานของการสื่อสารข้อมูล 5 ประการ ข้อใดทำหน้าที่เป็น "กฎเกณฑ์มาตรฐาน" ที่กำหนดรูปแบบและลำดับการรับส่งข้อมูล?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q3" value="a"><span>ก. Sender (ผู้ส่งข้อมูล)</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="b"><span>ข. Receiver (ผู้รับข้อมูล)</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="c"><span>ค. Message (ข้อมูลข่าวสาร)</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="d"><span>ง. Transmission Medium (สื่อกลางส่งข้อมูล)</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="e"><span>จ. Protocol (โปรโตคอล)</span></label>
+            </div>
+            <div id="feedback-q3" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 4 -->
+          <article class="quiz-card">
+            <p class="quiz-question">4. อุปกรณ์ Router ที่ใช้ IP Address ในการตัดสินใจเลือกเส้นทาง (Routing) ส่งข้อมูลข้ามเครือข่าย ทำงานอยู่ในชั้นใดของแบบจำลอง OSI?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q4" value="a"><span>ก. Layer 1 — Physical Layer</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="b"><span>ข. Layer 2 — Data Link Layer</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="c"><span>ค. Layer 3 — Network Layer</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="d"><span>ง. Layer 4 — Transport Layer</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="e"><span>จ. Layer 7 — Application Layer</span></label>
+            </div>
+            <div id="feedback-q4" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 5 -->
+          <article class="quiz-card">
+            <p class="quiz-question">5. หน่วยข้อมูล (PDU: Protocol Data Unit) ในชั้น Data Link Layer (Layer 2) ของแบบจำลอง OSI มีชื่อเรียกว่าอะไร?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q5" value="a"><span>ก. Bits</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="b"><span>ข. Frame</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="c"><span>ค. Packet</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="d"><span>ง. Segment</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="e"><span>จ. Data</span></label>
+            </div>
+            <div id="feedback-q5" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 6 -->
+          <article class="quiz-card">
+            <p class="quiz-question">6. อุปกรณ์เครือข่ายใดทำงานในระดับ Layer 2 โดยอ่านค่า MAC Address เพื่อส่งข้อมูลตรงไปยังพอร์ตปลายทางและลดการชนกันของข้อมูลภายในวง LAN?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q6" value="a"><span>ก. Hub</span></label>
+              <label class="quiz-option"><input type="radio" name="q6" value="b"><span>ข. Repeater</span></label>
+              <label class="quiz-option"><input type="radio" name="q6" value="c"><span>ค. Switch</span></label>
+              <label class="quiz-option"><input type="radio" name="q6" value="d"><span>ง. Modem</span></label>
+              <label class="quiz-option"><input type="radio" name="q6" value="e"><span>จ. DNS Server</span></label>
+            </div>
+            <div id="feedback-q6" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 7 -->
+          <article class="quiz-card">
+            <p class="quiz-question">7. เลขที่อยู่ IPv6 มีขนาดความยาวกี่บิต และออกแบบมาเพื่อแก้ปัญหาข้อใดของ IPv4?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q7" value="a"><span>ก. 32 บิต — แก้ปัญหาความเร็วสาย LAN ช้า</span></label>
+              <label class="quiz-option"><input type="radio" name="q7" value="b"><span>ข. 48 บิต — แก้ปัญหา MAC Address ซ้ำกัน</span></label>
+              <label class="quiz-option"><input type="radio" name="q7" value="c"><span>ค. 64 บิต — แก้ปัญหาคลื่น Wi-Fi รบกวนกัน</span></label>
+              <label class="quiz-option"><input type="radio" name="q7" value="d"><span>ง. 128 บิต — แก้ปัญหาหมายเลข IPv4 ขาดแคลนไม่เพียงพอ</span></label>
+              <label class="quiz-option"><input type="radio" name="q7" value="e"><span>จ. 256 บิต — แก้ปัญหาไฟล์แนบอีเมลขนาดใหญ่</span></label>
+            </div>
+            <div id="feedback-q7" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 8 -->
+          <article class="quiz-card">
+            <p class="quiz-question">8. โปรโตคอลใดทำหน้าที่แปลงชื่อโดเมนเว็บไซต์ (เช่น example.com) ให้เป็นหมายเลข IP Address และใช้พอร์ตมาตรฐานใด?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q8" value="a"><span>ก. HTTP — พอร์ต 80</span></label>
+              <label class="quiz-option"><input type="radio" name="q8" value="b"><span>ข. HTTPS — พอร์ต 443</span></label>
+              <label class="quiz-option"><input type="radio" name="q8" value="c"><span>ค. DNS — พอร์ต 53</span></label>
+              <label class="quiz-option"><input type="radio" name="q8" value="d"><span>ง. SSH — พอร์ต 22</span></label>
+              <label class="quiz-option"><input type="radio" name="q8" value="e"><span>จ. SMTP — พอร์ต 25</span></label>
+            </div>
+            <div id="feedback-q8" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 9 -->
+          <article class="quiz-card">
+            <p class="quiz-question">9. ข้อใดกล่าวถูกต้องเกี่ยวกับความแตกต่างระหว่างโปรโตคอล TCP และ UDP ในชั้น Transport Layer?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q9" value="a"><span>ก. TCP เป็นแบบ Connection-oriented ตรวจสอบความครบถ้วนของข้อมูล ส่วน UDP เร็วกว่าแต่ไม่รับประกันการส่งซ้ำ</span></label>
+              <label class="quiz-option"><input type="radio" name="q9" value="b"><span>ข. UDP ทำ 3-Way Handshake ก่อนส่งข้อมูลเสมอ ส่วน TCP ไม่ต้องเชื่อมต่อก่อนส่ง</span></label>
+              <label class="quiz-option"><input type="radio" name="q9" value="c"><span>ค. TCP ใช้กับวิดีโอสตรีมมิงสดเท่านั้น ส่วน UDP ใช้กับอีเมลและ SSH เท่านั้น</span></label>
+              <label class="quiz-option"><input type="radio" name="q9" value="d"><span>ง. TCP ทำงานที่ Layer 2 ส่วน UDP ทำงานที่ Layer 3</span></label>
+              <label class="quiz-option"><input type="radio" name="q9" value="e"><span>จ. TCP มีขนาด Header 8 bytes ส่วน UDP มีขนาด Header อย่างน้อย 20 bytes</span></label>
+            </div>
+            <div id="feedback-q9" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <!-- ข้อ 10 -->
+          <article class="quiz-card">
+            <p class="quiz-question">10. ในหลักการความมั่นคงปลอดภัย CIA Triad การเข้ารหัสข้อมูล (Encryption) และการใช้ HTTPS เพื่อป้องกันไม่ให้ผู้ไม่มีสิทธิ์เปิดอ่านข้อมูล ตรงกับหลักการใด?</p>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q10" value="a"><span>ก. Availability (ความพร้อมใช้งาน)</span></label>
+              <label class="quiz-option"><input type="radio" name="q10" value="b"><span>ข. Integrity (ความถูกต้องสมบูรณ์)</span></label>
+              <label class="quiz-option"><input type="radio" name="q10" value="c"><span>ค. Confidentiality (ความลับของข้อมูล)</span></label>
+              <label class="quiz-option"><input type="radio" name="q10" value="d"><span>ง. Redundancy (การสำรองระบบ)</span></label>
+              <label class="quiz-option"><input type="radio" name="q10" value="e"><span>จ. Scalability (การขยายขนาดระบบ)</span></label>
+            </div>
+            <div id="feedback-q10" class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary">ตรวจคำตอบ</button>
+            <button type="button" id="quiz-reset" class="btn btn-secondary">ทำแบบทดสอบใหม่</button>
+          </div>
+        </form>
+
+        <div id="quiz-summary" class="quiz-summary" aria-live="polite">
+          <h3>ผลคะแนนของคุณ</h3>
+          <p></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>NetLearn TH — เครือข่ายคอมพิวเตอร์</h4>
+          <p>
+            เว็บไซต์เพื่อการศึกษาด้านเครือข่ายคอมพิวเตอร์ พัฒนาด้วย HTML5, CSS3 และ JavaScript
+            เพื่อสรุปเนื้อหาสำคัญให้เข้าใจง่ายและเปิดใช้งานได้ทันทีผ่านเบราว์เซอร์
+          </p>
+        </div>
+        <div>
+          <h4>หมวดหมู่เนื้อหา</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
+            <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
+            <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
+            <li><a href="security.html">ความปลอดภัยเครือข่าย</a></li>
+            <li><a href="quiz.html">แบบทดสอบ 10 ข้อ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ทบทวนบทเรียน</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#fundamentals">พื้นฐานและโทโพโลยี</a></li>
+            <li><a href="osi-tcpip.html#osi-layers">ตาราง OSI 7 ชั้น</a></li>
+            <li><a href="devices-protocols.html#ports">พอร์ตมาตรฐาน &amp; TCP/UDP</a></li>
+            <li><a href="security.html">หลักการ CIA Triad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>สื่อการเรียนรู้ Computer Network (ภาษาไทย)</span>
+        <span>สร้างด้วย Semantic HTML5 + External CSS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

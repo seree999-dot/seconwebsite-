@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ความปลอดภัยเครือข่าย &amp; แบบทดสอบ — เครือข่ายคอมพิวเตอร์</title>
-  <meta name="description" content="เรียนรู้หลักการ CIA Triad ภัยคุกคามทางเครือข่าย วิธีป้องกัน และทำแบบทดสอบความเข้าใจพื้นฐาน Computer Network 5 ข้อ">
+  <title>ความปลอดภัยเครือข่าย — เครือข่ายคอมพิวเตอร์</title>
+  <meta name="description" content="เรียนรู้หลักการ CIA Triad ภัยคุกคามทางเครือข่าย และแนวทางป้องกันเครือข่ายคอมพิวเตอร์">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -34,7 +34,8 @@
           <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
           <li><a href="osi-tcpip.html" class="nav-link">แบบจำลอง OSI &amp; TCP/IP</a></li>
           <li><a href="devices-protocols.html" class="nav-link">อุปกรณ์ &amp; โปรโตคอล</a></li>
-          <li><a href="security.html" class="nav-link active">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+          <li><a href="security.html" class="nav-link active">ความปลอดภัย</a></li>
+          <li><a href="quiz.html" class="nav-link">แบบทดสอบ</a></li>
         </ul>
       </nav>
     </div>
@@ -43,10 +44,10 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>ความปลอดภัยเครือข่าย &amp; แบบทดสอบความเข้าใจ</h1>
+        <h1>ความปลอดภัยเครือข่าย (Network Security)</h1>
         <p>
-          ปูพื้นฐานความมั่นคงปลอดภัยสารสนเทศด้วยหลัก CIA Triad รู้จักภัยคุกคามยอดฮิต วิธีป้องกัน
-          และทดสอบความเข้าใจด้วยแบบฝึกหัด 5 ข้อพร้อมคำอธิบายทันที
+          ปูพื้นฐานความมั่นคงปลอดภัยสารสนเทศด้วยหลัก CIA Triad รู้จักภัยคุกคามยอดฮิต
+          และแนวทางการป้องกันเครือข่ายคอมพิวเตอร์อย่างเป็นระบบ
         </p>
       </div>
     </section>
@@ -137,120 +138,17 @@
       </div>
     </section>
 
-    <!-- Interactive Quiz -->
-    <section id="quiz" class="section">
-      <div class="container quiz-container">
-        <div class="section-header">
-          <span class="section-kicker">ทบทวนความรู้</span>
-          <h2>แบบทดสอบเครือข่ายคอมพิวเตอร์ (5 ข้อ)</h2>
-          <p>เลือกคำตอบที่ถูกต้องที่สุดในแต่ละข้อ แล้วกดปุ่ม "ตรวจคำตอบ" เพื่อดูคะแนนและคำอธิบาย</p>
-        </div>
-
-        <form id="network-quiz">
-          <article class="quiz-card">
-            <p class="quiz-question">1. เครือข่ายที่เชื่อมต่อคอมพิวเตอร์ภายในบ้าน ห้องเรียน หรืออาคารสำนักงานขนาดเล็ก เรียกว่าอะไร?</p>
-            <div class="quiz-options">
-              <label class="quiz-option">
-                <input type="radio" name="q1" value="a">
-                <span>ก. WAN (Wide Area Network)</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q1" value="b">
-                <span>ข. LAN (Local Area Network)</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q1" value="c">
-                <span>ค. MAN (Metropolitan Area Network)</span>
-              </label>
-            </div>
-            <div id="feedback-q1" class="quiz-feedback" aria-live="polite"></div>
-          </article>
-
-          <article class="quiz-card">
-            <p class="quiz-question">2. โทโพโลยีเครือข่ายรูปแบบใดที่เชื่อมต่อทุกเครื่องเข้ากับ Switch ศูนย์กลางและดูแลแก้ไขปัญหาได้ง่าย?</p>
-            <div class="quiz-options">
-              <label class="quiz-option">
-                <input type="radio" name="q2" value="a">
-                <span>ก. Bus Topology</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q2" value="b">
-                <span>ข. Ring Topology</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q2" value="c">
-                <span>ค. Star Topology</span>
-              </label>
-            </div>
-            <div id="feedback-q2" class="quiz-feedback" aria-live="polite"></div>
-          </article>
-
-          <article class="quiz-card">
-            <p class="quiz-question">3. อุปกรณ์ Router ที่ใช้ IP Address เพื่อหาเส้นทางส่ง Packet ข้ามเครือข่าย ทำงานอยู่ในชั้นใดของ OSI Model?</p>
-            <div class="quiz-options">
-              <label class="quiz-option">
-                <input type="radio" name="q3" value="a">
-                <span>ก. Layer 2 (Data Link Layer)</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q3" value="b">
-                <span>ข. Layer 3 (Network Layer)</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q3" value="c">
-                <span>ค. Layer 4 (Transport Layer)</span>
-              </label>
-            </div>
-            <div id="feedback-q3" class="quiz-feedback" aria-live="polite"></div>
-          </article>
-
-          <article class="quiz-card">
-            <p class="quiz-question">4. โปรโตคอล HTTPS ที่ใช้รับส่งข้อมูลเว็บไซต์แบบเข้ารหัส ใช้หมายเลขพอร์ตมาตรฐานใด?</p>
-            <div class="quiz-options">
-              <label class="quiz-option">
-                <input type="radio" name="q4" value="a">
-                <span>ก. Port 22</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q4" value="b">
-                <span>ข. Port 80</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q4" value="c">
-                <span>ค. Port 443</span>
-              </label>
-            </div>
-            <div id="feedback-q4" class="quiz-feedback" aria-live="polite"></div>
-          </article>
-
-          <article class="quiz-card">
-            <p class="quiz-question">5. ในหลักการ CIA Triad การเข้ารหัสข้อมูลเพื่อป้องกันผู้ไม่มีสิทธิ์เปิดอ่าน ตรงกับหลักการใด?</p>
-            <div class="quiz-options">
-              <label class="quiz-option">
-                <input type="radio" name="q5" value="a">
-                <span>ก. Confidentiality (ความลับ)</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q5" value="b">
-                <span>ข. Integrity (ความถูกต้องสมบูรณ์)</span>
-              </label>
-              <label class="quiz-option">
-                <input type="radio" name="q5" value="c">
-                <span>ค. Availability (ความพร้อมใช้งาน)</span>
-              </label>
-            </div>
-            <div id="feedback-q5" class="quiz-feedback" aria-live="polite"></div>
-          </article>
-
-          <div class="quiz-actions">
-            <button type="submit" class="btn btn-primary">ตรวจคำตอบ</button>
-            <button type="button" id="quiz-reset" class="btn btn-secondary">ทำแบบทดสอบใหม่</button>
-          </div>
-        </form>
-
-        <div id="quiz-summary" class="quiz-summary" aria-live="polite">
-          <h3>ผลคะแนนของคุณ</h3>
-          <p></p>
+    <!-- Quiz Call-to-Action -->
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <span class="badge badge-success">พร้อมวัดความรู้หรือยัง?</span>
+          <h3>แบบทดสอบเครือข่ายคอมพิวเตอร์ (ปรนัย 5 ตัวเลือก จำนวน 10 ข้อ)</h3>
+          <p>
+            ทดสอบความเข้าใจทั้งหมดตั้งแต่พื้นฐานเครือข่าย โทโพโลยี แบบจำลอง OSI อุปกรณ์ โปรโตคอล และความปลอดภัยเครือข่าย
+            พร้อมระบบตรวจคะแนนและคำอธิบายเฉลยครบทุกข้อ
+          </p>
+          <p><a href="quiz.html" class="btn btn-primary">ไปหน้าทำแบบทดสอบ 10 ข้อ &rarr;</a></p>
         </div>
       </div>
     </section>
@@ -272,7 +170,8 @@
             <li><a href="index.html">หน้าหลัก: พื้นฐานเครือข่าย</a></li>
             <li><a href="osi-tcpip.html">แบบจำลอง OSI &amp; TCP/IP</a></li>
             <li><a href="devices-protocols.html">อุปกรณ์ IP &amp; โปรโตคอล</a></li>
-            <li><a href="security.html">ความปลอดภัย &amp; แบบทดสอบ</a></li>
+            <li><a href="security.html">ความปลอดภัยเครือข่าย</a></li>
+            <li><a href="quiz.html">แบบทดสอบ 10 ข้อ</a></li>
           </ul>
         </div>
         <div>
@@ -281,6 +180,7 @@
             <li><a href="index.html">พื้นฐานและโทโพโลยี</a></li>
             <li><a href="osi-tcpip.html">OSI 7 Layers</a></li>
             <li><a href="devices-protocols.html">IP Address &amp; TCP/UDP</a></li>
+            <li><a href="quiz.html">ทำแบบทดสอบ 10 ข้อ</a></li>
           </ul>
         </div>
       </div>
