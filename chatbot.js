@@ -6,6 +6,15 @@
 (function () {
   const STORAGE_KEY = 'netlearn-chat-history-v2';
   const OPEN_STATE_KEY = 'netlearn-chat-open';
+  const API_KEY_STORAGE = 'netlearn-google-api-key';
+  const API_MODEL_STORAGE = 'netlearn-google-api-model';
+  const DEFAULT_MODEL = 'gemini-2.5-flash';
+  const SUPPORTED_MODELS = [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3.5-flash-lite'
+  ];
 
   const KNOWLEDGE_BASE = [
     // --- 1. Fundamentals ---
@@ -615,13 +624,28 @@
     th: {
       fab: '💬 ถาม-ตอบเว็บนี้',
       title: 'ผู้ช่วยถาม-ตอบ NetLearn',
-      subtitle: 'ตอบเฉพาะข้อมูลในเว็บไซต์นี้ (Offline)',
+      subtitleOffline: 'โหมดออฟไลน์ • เฉพาะข้อมูลในเว็บ',
+      subtitleOnline: 'เชื่อมต่อ Google Gemini AI แล้ว',
+      apiBtn: '⚙️ API',
       topicsBtn: 'หัวข้อ',
       clearBtn: 'ล้าง',
       placeholder: 'พิมพ์คำถามเกี่ยวกับเครือข่ายคอมพิวเตอร์...',
       send: 'ส่ง',
+      apiKeyLabel: 'Google Gemini API Key (เก็บเฉพาะในเครื่องของคุณ)',
+      apiModelLabel: 'โมเดล Gemini',
+      apiSave: 'บันทึกและเชื่อมต่อ',
+      apiTest: 'ทดสอบการเชื่อมต่อ',
+      apiRemove: 'ลบคีย์ (ใช้ออฟไลน์)',
+      apiNote:
+        'คีย์จะถูกเก็บไว้ใน localStorage ของเบราว์เซอร์คุณเท่านั้น ไม่ได้บันทึกไว้ในโค้ดหรือ GitHub • สร้างคีย์ฟรีได้ที่ Google AI Studio',
+      apiStatusOffline: 'สถานะ: โหมดออฟไลน์ (ยังไม่ได้เชื่อมต่อ Google API Key)',
+      apiStatusConnected: 'สถานะ: เชื่อมต่อ Google Gemini API แล้ว',
+      apiTesting: 'กำลังทดสอบการเชื่อมต่อกับ Google Gemini API...',
+      apiTestOk: 'เชื่อมต่อสำเร็จ! พร้อมตอบคำถามด้วย Google Gemini AI (เฉพาะข้อมูลในเว็บไซต์)',
+      apiTestFail: 'เชื่อมต่อไม่สำเร็จ: ',
+      apiFallbackNote: '(ไม่สามารถเรียก Google API ได้ จึงสลับมาใช้คำตอบแบบออฟไลน์แทน)',
       welcome:
-        'สวัสดีครับ! ผมเป็นผู้ช่วยถาม-ตอบสำหรับเนื้อหาในเว็บไซต์นี้เท่านั้น (ทำงานแบบออฟไลน์ไม่ใช้ API) ถามเจาะจงได้ทุกเรื่อง เช่น LAN vs WAN, Bus/Star/Ring/Mesh, OSI ชั้น 1–7, Switch/Router, IPv4/IPv6, พอร์ต, TCP/UDP หรือ CIA Triad ครับ',
+        'สวัสดีครับ! ผมเป็นผู้ช่วยถาม-ตอบสำหรับเนื้อหาในเว็บไซต์นี้เท่านั้น ใช้งานได้ทันทีแบบออฟไลน์ หรือกดปุ่ม "⚙️ API" ด้านบนเพื่อเชื่อมต่อ Google Gemini API Key ของคุณครับ',
       greetingReply:
         'สวัสดีครับ! ลองถามคำถามเจาะจงเกี่ยวกับเนื้อหาในเว็บไซต์นี้ได้เลย เช่น "Switch ต่างจาก Router อย่างไร?", "Layer 3 ทำหน้าที่อะไร?", "พอร์ต 443 คืออะไร?" หรือกดปุ่ม "หัวข้อ" ด้านบนเพื่อดูหัวข้อทั้งหมดครับ',
       outOfScope:
@@ -637,13 +661,28 @@
     en: {
       fab: '💬 Site Q&A Bot',
       title: 'NetLearn Q&A Assistant',
-      subtitle: 'Website-only answers (Offline)',
+      subtitleOffline: 'Offline Mode • Website-only answers',
+      subtitleOnline: 'Connected to Google Gemini AI',
+      apiBtn: '⚙️ API',
       topicsBtn: 'Topics',
       clearBtn: 'Clear',
       placeholder: 'Ask about any Computer Network topic here...',
       send: 'Send',
+      apiKeyLabel: 'Google Gemini API Key (stored locally in your browser)',
+      apiModelLabel: 'Gemini Model',
+      apiSave: 'Save & Connect',
+      apiTest: 'Test Connection',
+      apiRemove: 'Remove Key (Offline)',
+      apiNote:
+        'Your key is stored only in your browser localStorage—never committed to GitHub. Get a key at Google AI Studio.',
+      apiStatusOffline: 'Status: Offline Mode (No Google API Key configured)',
+      apiStatusConnected: 'Status: Connected to Google Gemini API',
+      apiTesting: 'Testing connection to Google Gemini API...',
+      apiTestOk: 'Connected! Ready to answer with Google Gemini AI (website content only).',
+      apiTestFail: 'Connection failed: ',
+      apiFallbackNote: '(Could not reach Google API; fell back to offline site answer.)',
       welcome:
-        'Hello! I answer questions strictly from this website’s Computer Network content (offline, no API key). Ask specific questions like LAN vs WAN, Star Topology, OSI Layer 3, Switch vs Router, IPv6, DNS port, TCP vs UDP, or CIA Triad!',
+        'Hello! I answer questions strictly from this website’s Computer Network content. Use me offline right away, or click "⚙️ API" above to connect your Google Gemini API Key!',
       greetingReply:
         'Hi there! Ask me any specific question about this site—such as "Switch vs Router?", "What does Layer 3 do?", "What port does DNS use?"—or click "Topics" above to browse all covered topics.',
       outOfScope:
@@ -751,8 +790,98 @@
     };
   }
 
+  function buildWebsiteSystemPrompt(lang) {
+    const contextText = KNOWLEDGE_BASE.map((item) => {
+      const content = lang === 'en' ? item.en : item.th;
+      return `[${item.id}] ${content}`;
+    }).join('\n\n');
+
+    if (lang === 'en') {
+      return (
+        'You are the NetLearn TH Computer Network website assistant.\n' +
+        'STRICT RULES:\n' +
+        '1. Answer ONLY using the website knowledge base provided below. Do NOT answer questions about topics outside this website (such as weather, cooking, sports, politics, travel, or unrelated coding).\n' +
+        '2. If the user asks something outside this website, politely decline and state that you only answer questions about the Computer Network content on this website.\n' +
+        '3. Reply concisely in English. Use bullet points starting with "• " and backticks `code` for technical terms/ports where helpful.\n\n' +
+        'WEBSITE KNOWLEDGE BASE:\n' +
+        contextText
+      );
+    }
+
+    return (
+      'คุณคือผู้ช่วยถาม-ตอบของเว็บไซต์สื่อการเรียนรู้เครือข่ายคอมพิวเตอร์ NetLearn TH\n' +
+      'กฎสำคัญ (ต้องปฏิบัติตามอย่างเคร่งครัด):\n' +
+      '1. ตอบคำถามโดยอ้างอิงจาก "ฐานความรู้ของเว็บไซต์" ด้านล่างนี้เท่านั้น ห้ามตอบเรื่องนอกเนื้อหาเว็บไซต์ (เช่น สภาพอากาศ ทำอาหาร กีฬา การเมือง ท่องเที่ยว หรือเรื่องที่ไม่เกี่ยวข้อง)\n' +
+      '2. หากผู้ใช้ถามเรื่องนอกเหนือจากเนื้อหาในเว็บไซต์ ให้ปฏิเสธอย่างสุภาพว่าคุณตอบได้เฉพาะเนื้อหาภายในเว็บไซต์เครือข่ายคอมพิวเตอร์ (NetLearn TH) เท่านั้น\n' +
+      '3. ตอบเป็นภาษาไทยที่กระชับ ชัดเจน อ่านง่าย ใช้หัวข้อย่อยขึ้นต้นด้วย "• " และครอบศัพท์เทคนิคหรือพอร์ตด้วย `code` ตามความเหมาะสม\n\n' +
+      'ฐานความรู้ของเว็บไซต์:\n' +
+      contextText
+    );
+  }
+
+  async function askGeminiAPI(question, lang, apiKey, model, chatHistory) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent`;
+
+    const recentTurns = (chatHistory || []).slice(-6).map((entry) => ({
+      role: entry.sender === 'user' ? 'user' : 'model',
+      parts: [{ text: entry.text }]
+    }));
+
+    // Ensure the latest user message is included
+    const contents = [
+      ...recentTurns,
+      { role: 'user', parts: [{ text: question }] }
+    ];
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{ text: buildWebsiteSystemPrompt(lang) }]
+        },
+        contents,
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 512
+        }
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const errMsg =
+        (data && data.error && data.error.message) ||
+        `HTTP ${response.status}`;
+      throw new Error(errMsg);
+    }
+
+    const candidateText =
+      data &&
+      data.candidates &&
+      data.candidates[0] &&
+      data.candidates[0].content &&
+      data.candidates[0].content.parts
+        ? data.candidates[0].content.parts
+            .map((p) => p.text || '')
+            .join('')
+            .trim()
+        : '';
+
+    if (!candidateText) {
+      throw new Error('Empty response from Gemini API');
+    }
+
+    return candidateText;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { findWebsiteAnswer, KNOWLEDGE_BASE };
+    module.exports = { findWebsiteAnswer, buildWebsiteSystemPrompt, KNOWLEDGE_BASE };
     return;
   }
 
@@ -825,9 +954,32 @@
           <span class="chatbot-subtitle" id="chatbot-subtitle"></span>
         </div>
         <div class="chatbot-header-actions">
+          <button type="button" class="chatbot-icon-btn" id="chatbot-api-btn"></button>
           <button type="button" class="chatbot-icon-btn" id="chatbot-topics-btn"></button>
           <button type="button" class="chatbot-icon-btn" id="chatbot-clear-btn"></button>
           <button type="button" class="chatbot-close" id="chatbot-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="chatbot-settings" id="chatbot-settings">
+        <div>
+          <label for="chatbot-api-key-input" id="chatbot-api-key-label"></label>
+          <input type="password" id="chatbot-api-key-input" placeholder="AIza..." autocomplete="off" />
+        </div>
+        <div>
+          <label for="chatbot-api-model-select" id="chatbot-api-model-label"></label>
+          <select id="chatbot-api-model-select">
+            ${SUPPORTED_MODELS.map((m) => `<option value="${m}">${m}</option>`).join('')}
+          </select>
+        </div>
+        <div class="chatbot-settings-actions">
+          <button type="button" class="chatbot-settings-btn primary" id="chatbot-api-save"></button>
+          <button type="button" class="chatbot-settings-btn" id="chatbot-api-test"></button>
+          <button type="button" class="chatbot-settings-btn danger" id="chatbot-api-remove"></button>
+        </div>
+        <div class="chatbot-settings-status" id="chatbot-api-status"></div>
+        <div class="chatbot-settings-note">
+          <span id="chatbot-api-note"></span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>
         </div>
       </div>
       <div class="chatbot-messages" id="chatbot-messages" aria-live="polite"></div>
@@ -843,14 +995,65 @@
 
     const titleEl = document.getElementById('chatbot-title');
     const subtitleEl = document.getElementById('chatbot-subtitle');
+    const apiBtn = document.getElementById('chatbot-api-btn');
     const topicsBtn = document.getElementById('chatbot-topics-btn');
     const clearBtn = document.getElementById('chatbot-clear-btn');
     const closeBtn = document.getElementById('chatbot-close');
+    const settingsEl = document.getElementById('chatbot-settings');
+    const apiKeyLabel = document.getElementById('chatbot-api-key-label');
+    const apiKeyInput = document.getElementById('chatbot-api-key-input');
+    const apiModelLabel = document.getElementById('chatbot-api-model-label');
+    const apiModelSelect = document.getElementById('chatbot-api-model-select');
+    const apiSaveBtn = document.getElementById('chatbot-api-save');
+    const apiTestBtn = document.getElementById('chatbot-api-test');
+    const apiRemoveBtn = document.getElementById('chatbot-api-remove');
+    const apiStatusEl = document.getElementById('chatbot-api-status');
+    const apiNoteEl = document.getElementById('chatbot-api-note');
     const messagesEl = document.getElementById('chatbot-messages');
     const chipsEl = document.getElementById('chatbot-chips');
     const formEl = document.getElementById('chatbot-form');
     const inputEl = document.getElementById('chatbot-input');
     const sendBtn = document.getElementById('chatbot-send');
+
+    const getApiKey = () => {
+      try {
+        return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+      } catch (_) {
+        return '';
+      }
+    };
+
+    const getApiModel = () => {
+      try {
+        const saved = localStorage.getItem(API_MODEL_STORAGE);
+        return saved && SUPPORTED_MODELS.includes(saved) ? saved : DEFAULT_MODEL;
+      } catch (_) {
+        return DEFAULT_MODEL;
+      }
+    };
+
+    const updateApiStatusUI = (customMsg, stateClass) => {
+      const lang = getLang();
+      const t = UI_TEXT[lang];
+      const hasKey = Boolean(getApiKey());
+      const model = getApiModel();
+
+      apiBtn.classList.toggle('connected', hasKey);
+      subtitleEl.textContent = hasKey
+        ? `${t.subtitleOnline} (${model})`
+        : t.subtitleOffline;
+
+      apiStatusEl.classList.remove('ok', 'err');
+      if (customMsg) {
+        apiStatusEl.textContent = customMsg;
+        if (stateClass) apiStatusEl.classList.add(stateClass);
+      } else if (hasKey) {
+        apiStatusEl.textContent = `${t.apiStatusConnected} (${model})`;
+        apiStatusEl.classList.add('ok');
+      } else {
+        apiStatusEl.textContent = t.apiStatusOffline;
+      }
+    };
 
     let history = [];
     let activeChips = null;
@@ -931,10 +1134,11 @@
       return typing;
     };
 
-    const handleQuestion = (questionText) => {
+    const handleQuestion = async (questionText) => {
       const trimmed = questionText.trim();
       if (!trimmed) return;
       const lang = getLang();
+      const previousHistory = history.slice();
 
       const userEntry = {
         sender: 'user',
@@ -946,22 +1150,70 @@
       saveHistory();
 
       const typingEl = showTyping();
-      window.setTimeout(() => {
-        typingEl.remove();
-        const reply = findWebsiteAnswer(trimmed, lang);
-        if (reply) {
+      const apiKey = getApiKey();
+      const model = getApiModel();
+      const localMatch = findWebsiteAnswer(trimmed, lang);
+
+      if (apiKey) {
+        try {
+          const aiText = await askGeminiAPI(
+            trimmed,
+            lang,
+            apiKey,
+            model,
+            previousHistory
+          );
+          typingEl.remove();
           const botEntry = {
             sender: 'bot',
-            text: reply.text,
-            url: reply.url,
-            sourceLabel: reply.sourceLabel,
+            text: aiText,
+            url: localMatch && localMatch.url ? localMatch.url : null,
+            sourceLabel:
+              localMatch && localMatch.sourceLabel ? localMatch.sourceLabel : null,
             time: getTimeStamp()
           };
           history.push(botEntry);
           renderMessageNode(botEntry);
           saveHistory();
-          if (reply.followUps) {
-            renderChips(reply.followUps);
+          if (localMatch && localMatch.followUps) {
+            renderChips(localMatch.followUps);
+          }
+          return;
+        } catch (err) {
+          typingEl.remove();
+          const fallbackText = localMatch
+            ? `${localMatch.text}\n${UI_TEXT[lang].apiFallbackNote}`
+            : `${UI_TEXT[lang].apiTestFail}${err.message}`;
+          const botEntry = {
+            sender: 'bot',
+            text: fallbackText,
+            url: localMatch ? localMatch.url : null,
+            sourceLabel: localMatch ? localMatch.sourceLabel : null,
+            time: getTimeStamp()
+          };
+          history.push(botEntry);
+          renderMessageNode(botEntry);
+          saveHistory();
+          updateApiStatusUI(`${UI_TEXT[lang].apiTestFail}${err.message}`, 'err');
+          return;
+        }
+      }
+
+      window.setTimeout(() => {
+        typingEl.remove();
+        if (localMatch) {
+          const botEntry = {
+            sender: 'bot',
+            text: localMatch.text,
+            url: localMatch.url,
+            sourceLabel: localMatch.sourceLabel,
+            time: getTimeStamp()
+          };
+          history.push(botEntry);
+          renderMessageNode(botEntry);
+          saveHistory();
+          if (localMatch.followUps) {
+            renderChips(localMatch.followUps);
           }
         }
       }, 220);
@@ -982,11 +1234,21 @@
       const t = UI_TEXT[lang];
       fab.textContent = t.fab;
       titleEl.textContent = t.title;
-      subtitleEl.textContent = t.subtitle;
+      apiBtn.textContent = t.apiBtn;
       topicsBtn.textContent = t.topicsBtn;
       clearBtn.textContent = t.clearBtn;
+      apiKeyLabel.textContent = t.apiKeyLabel;
+      apiModelLabel.textContent = t.apiModelLabel;
+      apiSaveBtn.textContent = t.apiSave;
+      apiTestBtn.textContent = t.apiTest;
+      apiRemoveBtn.textContent = t.apiRemove;
+      apiNoteEl.textContent = t.apiNote + ' ';
       inputEl.placeholder = t.placeholder;
       sendBtn.textContent = t.send;
+
+      apiKeyInput.value = getApiKey();
+      apiModelSelect.value = getApiModel();
+      updateApiStatusUI();
 
       renderChips(t.defaultChips);
       if (history.length === 0) {
@@ -1012,6 +1274,69 @@
 
     fab.addEventListener('click', () => togglePanel());
     closeBtn.addEventListener('click', () => togglePanel(false));
+
+    apiBtn.addEventListener('click', () => {
+      settingsEl.classList.toggle('open');
+      if (settingsEl.classList.contains('open')) {
+        apiKeyInput.focus();
+      }
+    });
+
+    apiSaveBtn.addEventListener('click', () => {
+      const key = apiKeyInput.value.trim();
+      const model = apiModelSelect.value;
+      try {
+        if (key) {
+          localStorage.setItem(API_KEY_STORAGE, key);
+        } else {
+          localStorage.removeItem(API_KEY_STORAGE);
+        }
+        localStorage.setItem(API_MODEL_STORAGE, model);
+      } catch (_) {
+        // Ignore storage errors
+      }
+      updateApiStatusUI();
+    });
+
+    apiTestBtn.addEventListener('click', async () => {
+      const lang = getLang();
+      const t = UI_TEXT[lang];
+      const key = apiKeyInput.value.trim();
+      const model = apiModelSelect.value;
+      if (!key) {
+        updateApiStatusUI(t.apiStatusOffline, 'err');
+        return;
+      }
+      updateApiStatusUI(t.apiTesting);
+      try {
+        await askGeminiAPI(
+          lang === 'en' ? 'What is LAN?' : 'LAN คืออะไร?',
+          lang,
+          key,
+          model,
+          []
+        );
+        try {
+          localStorage.setItem(API_KEY_STORAGE, key);
+          localStorage.setItem(API_MODEL_STORAGE, model);
+        } catch (_) {
+          // Ignore
+        }
+        updateApiStatusUI(t.apiTestOk, 'ok');
+      } catch (err) {
+        updateApiStatusUI(`${t.apiTestFail}${err.message}`, 'err');
+      }
+    });
+
+    apiRemoveBtn.addEventListener('click', () => {
+      apiKeyInput.value = '';
+      try {
+        localStorage.removeItem(API_KEY_STORAGE);
+      } catch (_) {
+        // Ignore
+      }
+      updateApiStatusUI();
+    });
 
     topicsBtn.addEventListener('click', () => {
       const lang = getLang();

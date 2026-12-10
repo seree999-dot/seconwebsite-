@@ -1293,6 +1293,96 @@ html[data-theme="dark"] .site-footer {
   background: rgba(255, 255, 255, 0.24);
 }
 
+.chatbot-icon-btn.connected {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #34d399;
+  color: #d1fae5;
+}
+
+.chatbot-settings {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+}
+
+.chatbot-settings.open {
+  display: flex;
+}
+
+.chatbot-settings label {
+  font-weight: 600;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.chatbot-settings input,
+.chatbot-settings select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.chatbot-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.chatbot-settings-btn {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chatbot-settings-btn.primary {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.chatbot-settings-btn.danger {
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.chatbot-settings-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.chatbot-settings-status.ok {
+  color: var(--success-text);
+}
+
+.chatbot-settings-status.err {
+  color: var(--danger-text);
+}
+
+.chatbot-settings-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
 .chatbot-messages {
   flex: 1;
   overflow-y: auto;
